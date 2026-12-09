@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distill - mock-up</title>
+<script>
+  /* Theme before first paint: saved choice, else the browser setting. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("distill-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<style>
+  :root {
+    --accent: #1a73e8;
+    --accent-soft: #e8f0fe;
+    --on-accent: #ffffff;
+    --ink: #1f1f1f;
+    --muted: #5f6368;
+    --line: #e3e5e8;
+    --bg: #ffffff;
+    --panel: #ffffff;
+    --bg-soft: #f6f8fa;
+    --red: #d93025;
+    --error: #b3261e;
+    --ok: #137333;
+    --ok-soft: #e6f4ea;
+    --est-bg: #fef7e0;
+    --est-ink: #7a5b00;
+    --shadow: 0 1px 6px rgba(32, 33, 36, 0.08);
+    --overlay: rgba(32, 33, 36, 0.45);
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    --accent: #8ab4f8;
+    --accent-soft: #1a3a5c;
+    --on-accent: #202124;
+    --ink: #e8eaed;
+    --muted: #9aa0a6;
+    --line: #3c4043;
+    --bg: #202124;
+    --panel: #2d2e30;
+    --bg-soft: #37383b;
+    --red: #f28b82;
+    --error: #f28b82;
+    --ok: #81c995;
+    --ok-soft: #1e3a2a;
+    --est-bg: #4a3f1a;
+    --est-ink: #fde293;
+    --shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+    --overlay: rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink); background: var(--bg); font-size: 15px; line-height: 1.45;
+  }
+  button { font: inherit; cursor: pointer; }
+  [hidden] { display: none !important; }
+
+  /* Top bar */
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 12px 20px; border-bottom: 1px solid var(--line);
+  }
+  .brand { font-weight: 700; font-size: 20px; letter-spacing: 0.2px; }
+  .brand span { color: var(--accent); }
+  .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .exp { font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  body.empty .topbar { border-bottom-color: transparent; }
+
+  /* Selectors */
+  .selectors { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .pick { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .sel { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+  .sel select {
+    font: inherit; font-size: 13px; color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+    border-radius: 999px; padding: 5px 10px;
+  }
+  .sel select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .auto-note { font-size: 12px; color: var(--muted); }
+  .conn-hint { font-size: 12px; color: var(--error); }
+  body.empty .auto-note { display: none; }
+  .pick-slot { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .pick-slot:empty { display: none; }
+
+  /* Buttons */
+  .btn { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 9px 14px; color: var(--ink); white-space: nowrap; }
+  .btn:hover { background: var(--bg-soft); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn.primary:hover { filter: brightness(0.95); }
+  .btn.small { padding: 5px 12px; font-size: 13px; }
+  .linkbtn { border: none; background: none; color: var(--accent); padding: 0; font-size: 13px; text-decoration: underline; }
+  .hint { font-size: 12px; color: var(--error); min-height: 16px; margin-top: 4px; }
+
+  /* Empty state */
+  .empty-state {
+    min-height: calc(100vh - 60px); display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px 20px 64px;
+  }
+  .empty-state h1 { font-size: 34px; font-weight: 600; margin: 0 0 8px; text-align: center; letter-spacing: -0.3px; }
+  .empty-state .lede { color: var(--muted); margin: 0 0 28px; text-align: center; }
+  .askbox { width: 640px; max-width: 100%; border: 1px solid var(--line); border-radius: 24px; padding: 14px 14px 10px 18px; box-shadow: var(--shadow); background: var(--panel); }
+  .askbox:focus-within { border-color: var(--accent); }
+  .askbox textarea {
+    width: 100%; border: none; resize: none; font: inherit; font-size: 16px; line-height: 1.5; min-height: 52px;
+    padding: 0; color: var(--ink); background: transparent;
+  }
+  .askbox textarea::placeholder, .composer input::placeholder { color: var(--muted); }
+  .askbox textarea:focus { outline: none; }
+  .ask-tools { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 6px; }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+    display: inline-flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .icon-btn:hover { background: var(--bg-soft); }
+  .icon-btn svg { width: 20px; height: 20px; }
+  .mic.listening { background: #d93025; border-color: #d93025; color: #fff; animation: pulse 1.2s ease-out infinite; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(217, 48, 37, 0.45); }
+    100% { box-shadow: 0 0 0 14px rgba(217, 48, 37, 0); }
+  }
+  .send-round { width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--accent); color: var(--on-accent); display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+  .send-round svg { width: 20px; height: 20px; }
+  .listen-line { width: 640px; max-width: 100%; min-height: 20px; margin: 8px 0 0; font-size: 13px; color: var(--red); text-align: center; }
+  .empty-files { width: 640px; max-width: 100%; }
+  .empty-state .selectors { margin-top: 10px; }
+  .suggestions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; width: 640px; max-width: 100%; }
+  .suggestion { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 8px 14px; font-size: 14px; color: var(--ink); }
+  .suggestion:hover { background: var(--bg-soft); }
+
+  /* Workspace layout */
+  .main {
+    display: grid; grid-template-columns: 260px minmax(0, 1fr) 340px;
+    gap: 16px; padding: 16px 20px 28px; align-items: start;
+  }
+  .panel { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: var(--panel); min-width: 0; }
+  .panel h2 { font-size: 14px; margin: 0 0 10px; color: var(--muted); font-weight: 600; }
+
+  /* Step plan */
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .step {
+    width: 100%; text-align: left; display: flex; gap: 10px; align-items: flex-start;
+    border: 1px solid transparent; background: none; border-radius: 10px; padding: 9px 10px; color: var(--ink);
+  }
+  .step:hover { background: var(--bg-soft); }
+  .step.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .box {
+    flex: 0 0 18px; height: 18px; border: 1.5px solid var(--muted); border-radius: 4px;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 12px; margin-top: 2px;
+  }
+  .step.done .box { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .step-num { color: var(--muted); }
+  .badge { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; margin-top: 4px; }
+  .badge.done { background: var(--ok-soft); color: var(--ok); }
+  .badge.current { background: var(--accent); color: var(--on-accent); }
+  .badge.pending { background: var(--bg-soft); color: var(--muted); }
+  .step.current { font-weight: 600; }
+
+  /* Chat */
+  .chat { display: flex; flex-direction: column; min-height: 520px; }
+  .messages { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 4px 2px 12px; }
+  .msg { max-width: 80%; padding: 10px 13px; border-radius: 14px; overflow-wrap: anywhere; }
+  .msg.user { align-self: flex-end; background: var(--accent-soft); border-bottom-right-radius: 4px; }
+  .msg.planner { align-self: flex-start; background: var(--bg-soft); border-bottom-left-radius: 4px; }
+  .who { display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+  .preview { margin-top: 8px; padding: 8px 10px; border-left: 3px solid var(--accent); background: var(--panel); font-size: 14px; }
+  .preview b { display: block; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+  .typing { color: var(--muted); font-style: italic; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px 4px 3px 10px; font-size: 13px; max-width: 100%; color: var(--ink); }
+  .chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chip button { border: none; background: none; width: 26px; height: 26px; border-radius: 50%; color: var(--muted); }
+  .chip button:hover { background: var(--line); }
+  .chip-note { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+  .composer { display: flex; gap: 8px; align-items: center; border-top: 1px solid var(--line); padding-top: 12px; }
+  .composer input[type=text] { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 999px; padding: 10px 14px; font: inherit; color: var(--ink); background: var(--panel); }
+  .composer input[type=text]:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+
+  /* Prompt panel */
+  .prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .prompt-head h2 { margin: 0; }
+  .builder-label { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+  .step-label { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  pre.prompt {
+    margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg-soft); border: 1px solid var(--line); color: var(--ink);
+    border-radius: 8px; padding: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5;
+  }
+  .format-note { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+  .result-note { font-size: 13px; margin: 8px 0 0; }
+  .sub { font-size: 13px; font-weight: 600; margin: 14px 0 6px; }
+  .why { margin: 0; padding-left: 18px; font-size: 13px; }
+  .why li { margin-bottom: 3px; }
+  .why-empty { font-size: 13px; color: var(--muted); margin: 0; }
+  .verify-badge { display: inline-block; font-size: 12px; font-weight: 600; background: var(--ok-soft); color: var(--ok); border-radius: 6px; padding: 3px 8px; }
+  .verify-badge.waiting { background: var(--bg-soft); color: var(--muted); }
+  .checklist { list-style: none; margin: 8px 0 0; padding: 0; font-size: 13px; }
+  .checklist li { display: flex; gap: 8px; align-items: baseline; margin-bottom: 4px; }
+  .checklist li::before { content: "\2713"; color: var(--ok); font-weight: 700; }
+  .optimizer { margin-top: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .opt-row { display: flex; justify-content: space-between; font-size: 13px; padding: 2px 0; }
+  .opt-row strong { font-variant-numeric: tabular-nums; }
+  .opt-save { font-size: 22px; font-weight: 700; color: var(--accent); margin-top: 4px; }
+  .estimate-label { display: inline-block; font-size: 12px; background: var(--est-bg); color: var(--est-ink); border-radius: 6px; padding: 2px 8px; margin-top: 4px; }
+
+  /* Connect modal */
+  .overlay { position: fixed; inset: 0; background: var(--overlay); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+  .modal {
+    background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+    width: 620px; max-width: 100%; max-height: 86vh; overflow: auto; padding: 22px 24px;
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; }
+  .modal h2 { font-size: 20px; margin: 0; color: var(--ink); }
+  .modal .lede { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+  .prov { border-top: 1px solid var(--line); padding: 14px 0; }
+  .prov-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .prov-name { font-weight: 600; }
+  .prov-what { font-size: 13px; color: var(--muted); }
+  .prov-form { display: flex; gap: 8px; margin-top: 8px; }
+  .prov-form input {
+    flex: 1; min-width: 0; font: inherit; font-size: 14px; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+    border-radius: 999px; padding: 8px 14px;
+  }
+  .prov-form input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+  .prov-status { font-size: 13px; color: var(--muted); margin-top: 6px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .prov.connected .prov-status { color: var(--ok); }
+  .modal-note { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; margin: 0; }
+
+  /* Phone */
+  @media (max-width: 700px) {
+    .topbar { padding: 10px 14px; flex-wrap: wrap; }
+    .top-right { justify-content: flex-start; }
+    .empty-state { padding: 20px 14px 48px; justify-content: flex-start; padding-top: 10vh; }
+    .empty-state h1 { font-size: 27px; }
+    .main { grid-template-columns: 1fr; padding: 12px 14px 24px; }
+    .chat-panel { order: 1; }
+    .steps-panel { order: 2; }
+    .prompt-panel { order: 3; }
+    .chat { min-height: 0; }
+    .msg { max-width: 92%; }
+    .composer { flex-wrap: wrap; }
+    .composer input[type=text] { flex-basis: 100%; }
+    .composer .btn { flex: 1; }
+    .modal { padding: 18px 16px; }
+    .prov-form { flex-wrap: wrap; }
+    .prov-form input { flex-basis: 100%; }
+    .prov-form .btn { flex: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .mic.listening { animation: none; } }
+
+  /* Iteration 2: backend wiring */
+  .iter-note { font-size: 12px; color: var(--muted); margin: 8px 0 0; text-align: center; }
+  .pick-slot .iter-note { text-align: left; margin-top: 6px; }
+  .files { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
+  .files h3 { font-size: 13px; margin: 0 0 4px; }
+  .loop-status { font-size: 13px; margin: 0 0 8px; color: var(--muted); }
+  .loop-status b { color: var(--ink); }
+  .file-group { margin-bottom: 8px; }
+  .file-group-title { font-size: 12px; color: var(--muted); }
+  .file-group ul { margin: 2px 0 0; padding-left: 18px; font-size: 13px; }
+  .file-group a { color: var(--accent); overflow-wrap: anywhere; }
+  .summary-text { white-space: pre-wrap; font-size: 13px; margin-top: 6px; }
+  /* Iteration 8: the planner's questions, answered on the page */
+  .answers { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .answers .answer { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+  .answers textarea { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px;
+                      background: var(--panel); color: var(--ink); }
+  .answers .btn { align-self: flex-start; }
+</style>
+</head>
+<body class="empty">
+<header class="topbar">
+  <div class="brand">Distill<span>.</span></div>
+  <div class="top-right">
+    <button class="btn small" id="start-over" type="button" hidden>Start over</button>
+    <button class="btn small" id="connect-open" type="button" aria-haspopup="dialog">Connect</button>
+    <button class="btn small" id="theme-btn" type="button">Dark</button>
+    <div class="exp">Experiment - mock-up, no backend</div>
+  </div>
+</header>
+
+<!-- Empty state -->
+<section class="empty-state" id="empty-state">
+  <h1>What do you want to build?</h1>
+  <p class="lede">Describe it in plain words, or tap the mic and talk it through.</p>
+  <form class="askbox" id="ask-form" autocomplete="off">
+    <textarea id="ask-input" rows="2" placeholder="Describe your vision..." aria-label="Describe what you want to build"></textarea>
+    <div class="ask-tools">
+      <button type="button" class="icon-btn" id="ask-attach" aria-label="Attach file" title="Attach file">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg>
+      </button>
+      <button type="button" class="icon-btn mic" id="mic-btn" aria-label="Microphone" aria-pressed="false" title="Microphone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+      </button>
+      <button type="submit" class="send-round" id="ask-send" aria-label="Send" title="Send">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+      </button>
+    </div>
+  </form>
+  <p class="listen-line" id="listen-line" aria-live="polite"></p>
+  <div class="hint" id="ask-hint"></div>
+  <div class="empty-files" id="empty-files"></div>
+  <div class="selectors" id="empty-selectors">
+    <div class="pick" id="pick-prompts">
+      <label class="sel">Prompts by
+        <select id="prompts-by">
+          <option>Auto</option><option>Muse</option><option>Gemini</option><option>OpenAI</option><option>Claude</option>
+          <option>Grok</option><option>Llama</option><option>Mistral</option><option>DeepSeek</option><option>Perplexity</option><option>Kimi</option>
+        </select>
+      </label>
+      <span class="auto-note" id="prompts-note"></span>
+      <span class="conn-hint" id="prompts-hint" hidden></span>
+    </div>
+    <div class="pick" id="pick-build">
+      <label class="sel">Build with
+        <select id="build-with">
+          <option>Auto</option><option>Claude Code</option><option>Muse</option><option>Gemini</option><option>OpenAI</option>
+          <option>Claude</option><option>Grok</option><option>Llama</option><option>Mistral</option><option>DeepSeek</option><option>Kimi</option>
+        </select>
+      </label>
+      <span class="auto-note" id="build-note"></span>
+      <span class="conn-hint" id="build-hint" hidden></span>
+    </div>
+  </div>
+  <p class="iter-note" id="iter-note" hidden>Only Claude runs here. Any other choice in the pickers falls back to Claude, with a plain note.</p>
+  <div class="suggestions" id="suggestions"></div>
+</section>
+
+<!-- Workspace -->
+<main class="main" id="workspace" hidden>
+  <section class="panel steps-panel" aria-labelledby="steps-title">
+    <div class="pick-slot" id="slot-left"></div>
+    <h2 id="steps-title">Step plan</h2>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <section class="panel chat-panel" aria-labelledby="chat-title">
+    <h2 id="chat-title">Chat with Muse (planner)</h2>
+    <div class="chat">
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <div id="attachments"></div>
+      <form class="composer" id="composer" autocomplete="off">
+        <input type="text" id="chat-input" placeholder="Describe your vision..." aria-label="Message">
+        <button type="button" class="btn" id="attach-btn">Attach file</button>
+        <button type="submit" class="btn primary" id="send-btn">Send</button>
+      </form>
+      <div class="hint" id="hint"></div>
+      <div class="files" id="files" hidden>
+        <h3>Project files</h3>
+        <p class="loop-status" id="loop-status"></p>
+        <div id="file-groups"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel prompt-panel" aria-labelledby="prompt-title">
+    <div class="pick-slot" id="slot-right"></div>
+    <div class="prompt-head">
+      <h2 id="prompt-title">Prompt for this step</h2>
+      <button class="btn" id="copy-btn" type="button">Copy</button>
+    </div>
+    <div class="builder-label" id="builder-label"></div>
+    <div class="step-label" id="step-label"></div>
+    <pre class="prompt" id="prompt-text"></pre>
+    <p class="format-note" id="format-note"></p>
+    <p class="result-note" id="result-note"></p>
+
+    <div id="verify">
+      <div class="sub">Verification</div>
+      <span class="verify-badge" id="verify-badge"></span>
+      <ul class="checklist" id="verify-list"></ul>
+      <p class="why-empty" id="verify-empty" hidden></p>
+    </div>
+
+    <div id="why-wrap">
+      <div class="sub">Why this prompt</div>
+      <div id="why"></div>
+    </div>
+
+    <div class="optimizer" id="optimizer"></div>
+  </section>
+</main>
+
+<!-- Connect modal -->
+<div class="overlay" id="connect-overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="connect-title" id="connect-modal">
+    <div class="modal-head">
+      <h2 id="connect-title">Connect your models</h2>
+      <button class="btn small" id="connect-close" type="button">Close</button>
+    </div>
+    <p class="lede">Add an API key for each provider you want to use.</p>
+    <div id="providers"></div>
+    <p class="modal-note">Mock-up: keys stay in your browser on this device and are never sent anywhere. The real product stores them securely and never puts them in code.</p>
+  </div>
+</div>
+
+<input type="file" id="file-input" hidden>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  /* ---------- Theme ---------- */
+  function theme() { return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light"; }
+  function renderThemeBtn() {
+    var b = $("theme-btn");
+    b.textContent = theme() === "dark" ? "Light" : "Dark";
+    b.setAttribute("aria-label", theme() === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  }
+  $("theme-btn").addEventListener("click", function () {
+    var next = theme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    store("distill-theme", next);
+    renderThemeBtn();
+  });
+  renderThemeBtn();
+
+  /* ---------- Providers ---------- */
+  var PROVIDERS = [
+    { name: "Anthropic", what: "Claude models" },
+    { name: "OpenAI", what: "GPT models" },
+    { name: "Google", what: "Gemini models" },
+    { name: "xAI", what: "Grok models" },
+    { name: "Meta", what: "Muse and Llama models" },
+    { name: "Mistral", what: "Mistral models" },
+    { name: "DeepSeek", what: "DeepSeek models" },
+    { name: "Perplexity", what: "Perplexity models" },
+    { name: "Moonshot AI", what: "Kimi models" }
+  ];
+  var MODEL_PROVIDER = {
+    "Claude Code": "Anthropic", "Claude": "Anthropic", "OpenAI": "OpenAI", "Gemini": "Google", "Grok": "xAI",
+    "Muse": "Meta", "Llama": "Meta", "Mistral": "Mistral", "DeepSeek": "DeepSeek", "Perplexity": "Perplexity", "Kimi": "Moonshot AI"
+  };
+  function keyName(p) { return "distill-key-" + p; }
+  function isConnected(p) { return !!load(keyName(p)); }
+
+  /* ---------- Demo data (unchanged wording) ---------- */
+  var VISION = "I want a tool that takes a rough prompt and rewrites it into a tight one-turn prompt, and shows me how many tokens I save.";
+  var DEMO_CHAT = [
+    ["user", VISION],
+    ["planner", "Got it. I broke this into 3 steps. Step 1 is done, step 2 is where we are now. The plan is on the left, the prompt for the current step is on the right."],
+    ["user", "Show me the prompt for step 2."],
+    ["planner", "It is in the prompt panel. It tells Claude Code to build the browser pre-pass: filler removal, vague-term detection, and output schema. Nothing else."]
+  ];
+  var DEMO_STEPS = [
+    {
+      title: "Define the three anti-patterns", status: "done", kind: "writing",
+      prompt: "List the three ways prompts waste tokens: conversational filler, ambiguous constraints, missing output schema. Give one example of each and the fix.",
+      result: "Done. Filler, vague terms, and missing schema, each with an example and a fix.",
+      xml: { constraints: "Cover only these three anti-patterns.", output_format: "One example and one fix for each anti-pattern." }
+    },
+    {
+      title: "Build the browser pre-pass", status: "current", kind: "build",
+      prompt: "Build a browser-side pre-pass that removes greetings, thanks, apologies, and hedges; flags vague words like 'in detail' and 'a few' and replaces each with a checkable limit; and adds an output format with section order and length caps. Copy code, data, names, and numbers verbatim. Never add facts.",
+      result: "In progress. Waiting on the builder.",
+      why: ["cut: removed greetings and thanks", "clarify: 'in detail' became a word cap", "add: output format with section order"],
+      checks: ["Uses the vision verbatim", "Replaces vague terms with checkable limits", "Labels all savings as estimates"],
+      opt: { raw: 42, refined: 31, pct: 26 },
+      xml: { constraints: "Copy code, data, names, and numbers verbatim. Never add facts.", output_format: "Filler removal, vague-term detection, and output schema. Nothing else." }
+    },
+    {
+      title: "Add token counting", status: "pending", kind: "build",
+      prompt: "Add token counting: use count_tokens for Claude targets and tiktoken for GPT targets. Never use tiktoken for Claude. Show raw vs refined input tokens and label all savings as estimates.",
+      result: "Not started.",
+      xml: { constraints: "Never use tiktoken for Claude. Label all savings as estimates.", output_format: "Raw vs refined input tokens." }
+    }
+  ];
+  function genericSteps(vision) {
+    return [
+      {
+        title: "Clarify the vision", status: "done", kind: "writing",
+        prompt: vision,
+        result: "Done. The vision above is what every later prompt copies verbatim.",
+        xml: { constraints: "Keep the user's words.", output_format: "The vision as one paragraph." }
+      },
+      {
+        title: "Write the prompt for step 1", status: "current", kind: "writing",
+        prompt: "Write a one-turn prompt that gets the build model to a correct first result. Copy the vision verbatim. Replace every vague qualifier with a checkable limit. Specify the output format, section order, and length cap. Never add facts.",
+        result: "In progress. Waiting on the builder.",
+        why: ["copy: the vision stays verbatim", "clarify: vague qualifiers become checkable limits", "add: output format, section order, and length cap"],
+        checks: ["Copies the vision verbatim", "Specifies an output format"],
+        xml: { constraints: "Copy the vision verbatim. Never add facts.", output_format: "Output format, section order, and length cap." }
+      },
+      {
+        title: "Run it with the build model", status: "pending", kind: "build",
+        prompt: "Not written yet. The planner writes this prompt after step 2 is checked.",
+        result: "Not started.",
+        xml: null
+      }
+    ];
+  }
+
+  var SUGGESTIONS = [
+    "Build a prompt optimizer that shows token savings",
+    "Turn my idea into a step-by-step plan",
+    "Plan a portfolio website for my data projects"
+  ];
+  var REPLY = "That is a good next vision. I would break it into steps first, then write the prompt for step 1. Want me to draft the step plan?";
+  var AUTO_PLANNER = "Muse";
+  var AUTO_BUILDER = "Claude Code";
+
+  var state = { steps: DEMO_STEPS, vision: VISION, selected: 1, files: [], mic: null, slug: null, poll: null, pending: [] };
+  /* Iteration 2: served by server.py means the real loop runs; opened as a file it stays a mock-up. */
+  var API = /^https?:$/.test(location.protocol);
+  if (API) {
+    $("iter-note").hidden = false;
+    document.querySelector(".exp").textContent = "Local - runs on this Mac";
+    document.querySelector(".modal-note").textContent = "Nothing here is sent anywhere but this Mac's own server.";
+    document.title = "Distill";
+  }
+  /* Iteration 8: what actually runs. Only the claude CLI is installed here; every other pick falls back to it. */
+  function fallbackNote(v) {
+    if (v === "Auto") return "Auto: Claude runs this";
+    if (v === "Claude" || v === "Claude Code") return v + " (chosen)";
+    if (v === "Muse") return "Muse falls back to Claude here (Muse reaches Claude only through the muse-to-claude bridge)";
+    return v + " is not installed here, so it falls back to Claude";
+  }
+  function isDemo() { return state.steps === DEMO_STEPS; }
+  function inWorkspace() { return !$("workspace").hidden; }
+
+  /* ---------- Model resolution (Auto) ---------- */
+  function step() { return state.steps[state.selected]; }
+  function planner() {
+    var v = $("prompts-by").value;
+    if (API) return "Claude";                    /* only Claude runs here; the picker note says what fell back */
+    return v === "Auto" ? AUTO_PLANNER : v;
+  }
+  function builderFor(s) {
+    var v = $("build-with").value;
+    if (v !== "Auto") return v;
+    return s.kind === "build" ? AUTO_BUILDER : planner();
+  }
+  function builder() { return builderFor(step()); }
+  function verifierFor(s) {
+    var b = builderFor(s), v;
+    if (isDemo()) {
+      v = b === "Gemini" ? "Claude" : "Gemini";
+    } else {
+      v = planner();
+      if (MODEL_PROVIDER[v] === MODEL_PROVIDER[b]) v = b === "Gemini" ? "Claude" : "Gemini";
+    }
+    return v;
+  }
+
+  function renderNotes() {
+    var pv = $("prompts-by").value, bv = $("build-with").value, s = step();
+    if (API) {
+      $("prompts-note").textContent = fallbackNote(pv);
+      $("build-note").textContent = fallbackNote(bv);
+      $("prompts-hint").hidden = true; $("build-hint").hidden = true;
+      return;
+    }
+    $("prompts-note").textContent = pv === "Auto" ? "Auto: " + planner() + " for this step" : pv + " (chosen)";
+    $("build-note").textContent = bv === "Auto"
+      ? "Auto: " + builderFor(s) + " for this step (" + (s.kind === "build" ? "build step" : "writing step") + ")"
+      : bv + " (chosen)";
+    renderHint("prompts-hint", pv);
+    renderHint("build-hint", bv);
+  }
+  function renderHint(id, value) {
+    var h = $(id);
+    if (value !== "Auto" && !isConnected(MODEL_PROVIDER[value])) {
+      h.textContent = value + " is not connected yet. Open Connect to add a key.";
+      h.hidden = false;
+    } else {
+      h.textContent = ""; h.hidden = true;
+    }
+  }
+
+  /* ---------- Step plan ---------- */
+  function renderSteps() {
+    var list = $("steps");
+    list.innerHTML = "";
+    state.steps.forEach(function (s, i) {
+      var li = el("li");
+      var b = el("button", "step " + s.status + (i === state.selected ? " selected" : ""));
+      b.type = "button";
+      b.setAttribute("aria-pressed", i === state.selected ? "true" : "false");
+      var box = el("span", "box", s.status === "done" ? "✓" : "");
+      box.setAttribute("aria-hidden", "true");
+      var txt = el("span");
+      txt.appendChild(el("span", "step-num", (i + 1) + ". "));
+      txt.appendChild(document.createTextNode(s.title));
+      txt.appendChild(el("br"));
+      var label = s.status === "done" ? "Done" : s.status === "current" ? "Current step" : "Pending";
+      txt.appendChild(el("span", "badge " + s.status, label));
+      b.appendChild(box); b.appendChild(txt);
+      b.addEventListener("click", function () { state.selected = i; live.chosen = true; renderAll(); });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+  }
+
+  /* ---------- Prompt panel ---------- */
+  function isXml() { return builder() === "Claude Code"; }
+  function promptFor(s, i) {
+    if (s.live) return s.prompt + (s.fix ? "\n\n--- The fix prompt the planner wrote for the one retry ---\n\n" + s.fix : "");
+    if (isXml() && s.xml) {
+      return "<task>\n" + s.prompt + "\n</task>\n\n" +
+             "<context>\nVision: " + state.vision + "\nThis is step " + (i + 1) + " of 3: " + s.title + ".\n</context>\n\n" +
+             "<constraints>\n" + s.xml.constraints + "\n</constraints>\n\n" +
+             "<output_format>\n" + s.xml.output_format + "\n</output_format>";
+    }
+    return s.prompt;
+  }
+
+  function modelFor(role) {
+    var m = live.view && live.view.models.filter(function (x) { return x.role === role; })[0];
+    if (!m) return "Claude";
+    return m.used === "claude" ? "Claude" + (m.named !== "claude" ? " (" + m.named + " is not available here)" : "") : m.used;
+  }
+  function renderLivePrompt(i, s) {
+    $("builder-label").textContent = "Builder: " + modelFor("builder");
+    $("step-label").textContent = "Step " + (i + 1) + ": " + s.title;
+    $("prompt-text").textContent = promptFor(s, i);
+    $("format-note").textContent = "Shown in full, exactly as the planner wrote it and the builder received it.";
+    $("result-note").textContent = "Result: " + s.result;
+    var list = $("verify-list"), badge = $("verify-badge"), empty = $("verify-empty"), c = s.check;
+    list.innerHTML = "";
+    var g = live.view ? (live.view.gate || []).slice(-1)[0] : null;
+    if (!c) {
+      badge.textContent = "Checked by " + modelFor("verifier") + " and the hub: not run yet";
+      badge.className = "verify-badge waiting";
+      empty.textContent = "The check runs after the builder finishes this step."; empty.hidden = false;
+    } else {
+      var ok = /^PASS/i.test(c.verdict);
+      badge.textContent = "Checked by " + modelFor("verifier") + " and the hub: " + (ok ? "Passed" : "Failed");
+      badge.className = "verify-badge" + (ok ? "" : " waiting");
+      c.checks.forEach(function (x) { list.appendChild(el("li", null, (x[0] === "PASS" ? "" : x[0] + ": ") + x[1])); });
+      if (g) {
+        list.appendChild(el("li", null, "Hub, in plain Python: an independent recompute from your raw file, " +
+          (g.recompute === "PASS" ? "every number matched" : "did NOT match") + " (" + g.recompute_line + ")."));
+        if (g.trace_found !== null) list.appendChild(el("li", null, "Hub: " + g.trace_found + " numbers on the page, " +
+          (g.trace_missing ? g.trace_missing + " traced to no result file" : "every one traced to a result file") + "."));
+      }
+      empty.hidden = !!(c.checks.length || g);
+      empty.textContent = "The verifier's report has no checklist lines.";
+    }
+    var why = $("why");
+    why.innerHTML = "";
+    if (s.details && s.details.length) {
+      var ul = el("ul", "why");
+      s.details.forEach(function (w) { ul.appendChild(el("li", null, w)); });
+      why.appendChild(ul);
+    } else {
+      why.appendChild(el("p", "why-empty", "The planner's reasons for each step appear here once it has written the plan."));
+    }
+    $("optimizer").hidden = true;
+  }
+
+  function renderPrompt() {
+    var i = state.selected, s = step();
+    if (s.live) return renderLivePrompt(i, s);
+    $("builder-label").textContent = "Builder: " + builder();
+    $("step-label").textContent = "Step " + (i + 1) + ": " + s.title;
+    $("prompt-text").textContent = promptFor(s, i);
+    $("format-note").textContent = isXml()
+      ? "Format: Claude Code - Claude format uses XML tags (task, context, constraints, output_format)."
+      : "Format: plain prose for " + builder() + ".";
+    $("result-note").textContent = "Result: " + s.result;
+
+    /* Verification */
+    var verifier = verifierFor(s), list = $("verify-list"), badge = $("verify-badge"), empty = $("verify-empty");
+    list.innerHTML = "";
+    if (s.status === "pending") {
+      badge.textContent = "Checked by " + verifier + ": Not run yet";
+      badge.className = "verify-badge waiting";
+      empty.textContent = "The check runs after the builder finishes this step.";
+      empty.hidden = false;
+    } else {
+      badge.textContent = "Checked by " + verifier + ": Passed";
+      badge.className = "verify-badge";
+      if (s.checks) {
+        s.checks.forEach(function (c) { list.appendChild(el("li", null, c)); });
+        empty.hidden = true;
+      } else {
+        empty.textContent = "The checklist is shown for the current step in this mock-up.";
+        empty.hidden = false;
+      }
+    }
+
+    /* Why this prompt */
+    var why = $("why");
+    why.innerHTML = "";
+    if (s.why) {
+      var ul = el("ul", "why");
+      s.why.forEach(function (w) { ul.appendChild(el("li", null, w)); });
+      why.appendChild(ul);
+    } else {
+      why.appendChild(el("p", "why-empty", "Notes are shown for the current step (step 2) in this mock-up."));
+    }
+
+    /* Optimizer: demo plan only */
+    var opt = $("optimizer");
+    opt.innerHTML = "";
+    opt.hidden = !isDemo();
+    if (!isDemo()) return;
+    opt.appendChild(el("div", "sub", "Optimizer"));
+    if (s.opt) {
+      var r1 = el("div", "opt-row"); r1.appendChild(el("span", null, "Raw prompt")); r1.appendChild(el("strong", null, s.opt.raw + " tokens"));
+      var r2 = el("div", "opt-row"); r2.appendChild(el("span", null, "Refined prompt")); r2.appendChild(el("strong", null, s.opt.refined + " tokens"));
+      opt.appendChild(r1); opt.appendChild(r2);
+      opt.appendChild(el("div", "opt-save", "Estimated savings: " + s.opt.pct + "%"));
+      opt.appendChild(el("span", "estimate-label", "Estimate - rule-based preview, not measured"));
+    } else {
+      opt.appendChild(el("p", "why-empty", "Token estimate is shown for the current step (step 2) in this mock-up."));
+    }
+  }
+
+  /* ---------- Chat ---------- */
+  function plannerLabel() { return planner() + " (planner)"; }
+  function addMessage(role, text, preview, label) {
+    var m = el("div", "msg " + role);
+    m.appendChild(el("span", "who" + (role === "planner" && !label ? " who-planner" : ""),
+                     label || (role === "user" ? "You" : plannerLabel())));
+    m.appendChild(document.createTextNode(text));
+    if (preview) {
+      var p = el("div", "preview");
+      p.appendChild(el("b", null, "Preview: your prompt, tightened"));
+      p.appendChild(document.createTextNode(preview));
+      m.appendChild(p);
+    }
+    $("messages").appendChild(m);
+    m.scrollIntoView({ block: "nearest" });
+    return m;
+  }
+  function renderPlannerNames() {
+    $("chat-title").textContent = "Chat with " + plannerLabel();
+    Array.prototype.forEach.call(document.querySelectorAll(".who-planner"), function (w) { w.textContent = plannerLabel(); });
+    var t = document.querySelector(".typing");
+    if (t) t.textContent = planner() + " is thinking...";
+  }
+
+  function renderAll() {
+    renderNotes();
+    if (!inWorkspace()) return;
+    renderSteps(); renderPrompt(); renderPlannerNames();
+  }
+
+  var FILLER = [
+    /\bi was wondering (if|whether)( you could)?\b/gi,
+    /\b(could|would|can) you (please )?(maybe )?/gi,
+    /\bif (it'?s )?possible\b/gi,
+    /\b(hi|hello|hey|good (morning|afternoon|evening))( there)?\b[,!.]?/gi,
+    /\b(thanks|thank you)( (so|very) much)?( in advance)?( for (your|the) help)?\b[,!.]?/gi,
+    /\b(sorry|apologies|i apologi[sz]e)( (for|if) [^,.!?]*)?\b[,!.]?/gi,
+    /\b(maybe|perhaps|just|kind of|sort of|basically|actually|really|please)\b/gi
+  ];
+  function tighten(text) {
+    var out = text;
+    FILLER.forEach(function (re) { out = out.replace(re, " "); });
+    out = out.replace(/\s+([,.!?])/g, "$1").replace(/([,.!?]){2,}/g, "$1").replace(/^[\s,.!?]+/, "").replace(/\s{2,}/g, " ").trim();
+    if (out) out = out.charAt(0).toUpperCase() + out.slice(1);
+    return out || "(Nothing left after removing filler.)";
+  }
+
+  function plannerReply(text) {
+    var typing = el("div", "msg planner typing", planner() + " is thinking...");
+    $("messages").appendChild(typing);
+    setTimeout(function () {
+      typing.remove();
+      addMessage("planner", REPLY, tighten(text));
+    }, 700);
+  }
+
+  $("composer").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var input = $("chat-input");
+    var text = input.value.trim();
+    if (!text) { $("hint").textContent = "Type a message first."; input.focus(); return; }
+    $("hint").textContent = "";
+    if (API) {
+      var v = live.view, qs = v && isWaiting(v.status) ? v.questions : [];
+      if (qs.length === 1) {
+        api("POST", "/api/projects/" + state.slug + "/answers", { answers: { 1: text } }).then(function () {
+          addMessage("user", text, null, "You (answer to question 1)"); input.value = "";
+        }, function (err) { $("hint").textContent = "Could not save: " + err.message; });
+      } else {
+        $("hint").textContent = qs.length ? "Answer each question in its own box above." :
+          "This run already has its request. To ask something new, press Start over.";
+      }
+      return;
+    }
+    addMessage("user", text);
+    input.value = "";
+    plannerReply(text);
+  });
+
+  /* ---------- View switching ---------- */
+  function showWorkspace(vision) {
+    stopMic(false);
+    $("messages").innerHTML = "";
+    state.selected = 1;
+    if (API) {
+      state.steps = liveSteps({ steps: [], status: {} }); state.vision = vision; state.selected = 0; live.chosen = false;
+      addMessage("user", vision);
+    } else if (vision === SUGGESTIONS[0]) {
+      state.steps = DEMO_STEPS; state.vision = VISION;
+      DEMO_CHAT.forEach(function (m) { addMessage(m[0], m[1]); });
+    } else {
+      state.steps = genericSteps(vision); state.vision = vision;
+      addMessage("user", vision);
+      addMessage("planner", REPLY, tighten(vision));
+    }
+    $("slot-left").appendChild($("pick-prompts"));
+    $("slot-left").appendChild($("iter-note"));
+    $("slot-right").appendChild($("pick-build"));
+    $("empty-state").hidden = true;
+    $("workspace").hidden = false;
+    $("start-over").hidden = false;
+    document.body.classList.remove("empty");
+    renderAll(); renderFiles();
+    window.scrollTo(0, 0);
+  }
+
+  function showEmpty() {
+    $("messages").innerHTML = "";
+    $("chat-input").value = "";
+    $("hint").textContent = "";
+    $("ask-input").value = "";
+    $("ask-hint").textContent = "";
+    state.files = []; state.pending = [];
+    stopPolling(); state.slug = null;
+    if (API) history.replaceState(null, "", location.pathname);
+    $("files").hidden = true; $("file-groups").innerHTML = ""; $("loop-status").textContent = "";
+    state.steps = DEMO_STEPS; state.selected = 1;
+    $("empty-selectors").appendChild($("pick-prompts"));
+    $("empty-selectors").appendChild($("pick-build"));
+    $("empty-selectors").insertAdjacentElement("afterend", $("iter-note"));
+    $("workspace").hidden = true;
+    $("empty-state").hidden = false;
+    $("start-over").hidden = true;
+    document.body.classList.add("empty");
+    renderFiles(); renderNotes();
+    $("ask-input").focus();
+  }
+
+  $("ask-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var text = $("ask-input").value.trim();
+    if (!text) { $("ask-hint").textContent = "Type or say what you want to build first."; $("ask-input").focus(); return; }
+    $("ask-hint").textContent = "";
+    if (API) { startLoop(text); return; }
+    showWorkspace(text);
+  });
+  $("ask-input").addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("ask-form").requestSubmit(); }
+  });
+  $("start-over").addEventListener("click", showEmpty);
+
+  SUGGESTIONS.forEach(function (s) {
+    var b = el("button", "suggestion", s);
+    b.type = "button";
+    b.addEventListener("click", function () {
+      stopMic(false);
+      $("ask-input").value = s;
+      $("ask-hint").textContent = "";
+      $("ask-input").focus();
+    });
+    $("suggestions").appendChild(b);
+  });
+
+  $("prompts-by").addEventListener("change", renderAll);
+  $("build-with").addEventListener("change", renderAll);
+
+  /* ---------- Microphone: not built. It used to type a made-up sentence; now it says so plainly. ---------- */
+  function stopMic(fill) {
+    if (!state.mic) return;
+    clearTimeout(state.mic);
+    state.mic = null;
+    var b = $("mic-btn");
+    b.classList.remove("listening");
+    b.setAttribute("aria-pressed", "false");
+    b.setAttribute("aria-label", "Microphone");
+    $("listen-line").textContent = "";
+    if (fill) { $("ask-input").value = fill; $("ask-input").focus(); }
+  }
+  $("mic-btn").addEventListener("click", function () {
+    $("listen-line").textContent = "Voice input is not built yet, so nothing was heard. Please type your request.";
+    $("ask-input").focus();
+  });
+
+  /* ---------- Attach ---------- */
+  $("attach-btn").addEventListener("click", function () { $("file-input").click(); });
+  $("ask-attach").addEventListener("click", function () { $("file-input").click(); });
+  $("file-input").addEventListener("change", function (e) {
+    var chosen = Array.prototype.slice.call(e.target.files);
+    e.target.value = "";
+    chosen.forEach(function (f) {
+      if (!API) { state.files.push(f.name); renderFiles(); return; }
+      if (state.slug) {
+        uploadFile(state.slug, f).then(function (name) { state.files.push(name); renderFiles(); refreshStatus(); },
+          function (err) { $("hint").textContent = "Upload failed: " + err.message; });
+      } else {
+        state.pending.push(f); state.files.push(f.name); renderFiles();
+      }
+    });
+  });
+  function renderFiles() {
+    var target = inWorkspace() ? $("attachments") : $("empty-files");
+    $("empty-files").innerHTML = "";
+    $("attachments").innerHTML = "";
+    if (!state.files.length) return;
+    var chips = el("div", "chips");
+    state.files.forEach(function (name, i) {
+      var c = el("span", "chip");
+      c.appendChild(el("span", null, name));
+      var x = el("button", null, "×");
+      x.type = "button";
+      x.setAttribute("aria-label", "Remove " + name);
+      x.addEventListener("click", function () {
+        var gone = state.files.splice(i, 1)[0];
+        state.pending = state.pending.filter(function (f) { return f.name !== gone; });
+        renderFiles();
+      });
+      c.appendChild(x);
+      chips.appendChild(c);
+    });
+    target.appendChild(chips);
+    target.appendChild(el("p", "chip-note", API ? "Files go to input/ in this project on your Mac." : "Mock-up: files stay on your device."));
+  }
+
+  /* ---------- Copy ---------- */
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+  $("copy-btn").addEventListener("click", function () {
+    var btn = this, text = $("prompt-text").textContent;
+    function done(ok) {
+      btn.textContent = ok ? "Copied" : "Copy failed - select the text";
+      setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  });
+
+  /* ---------- Connect modal (simulated: nothing leaves the page) ---------- */
+  var lastFocus = null;
+  function renderProviders() {
+    var wrap = $("providers");
+    wrap.innerHTML = "";
+    if (API) {
+      wrap.appendChild(el("p", "lede", "This local build takes no API keys. Every role runs on the Claude Code login " +
+        "already on this Mac. A model picked that is not installed here falls back to Claude, with a note."));
+      return;
+    }
+    PROVIDERS.forEach(function (p) {
+      var connected = isConnected(p.name);
+      var row = el("div", "prov" + (connected ? " connected" : ""));
+      row.setAttribute("data-provider", p.name);
+      var top = el("div", "prov-top");
+      top.appendChild(el("span", "prov-name", p.name));
+      top.appendChild(el("span", "prov-what", "Unlocks " + p.what));
+      row.appendChild(top);
+      var status = el("div", "prov-status");
+      var statusText = el("span", "prov-status-text", connected ? "Connected (mock-up)" : "Not connected");
+      status.appendChild(statusText);
+      if (!connected) {
+        var form = el("form", "prov-form");
+        form.setAttribute("autocomplete", "off");
+        var input = el("input");
+        input.type = "password"; input.placeholder = p.name + " API key"; input.setAttribute("aria-label", p.name + " API key");
+        input.setAttribute("autocomplete", "off");
+        var go = el("button", "btn small primary", "Connect");
+        go.type = "submit";
+        form.appendChild(input); form.appendChild(go);
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var key = input.value.trim();
+          if (!key) { statusText.textContent = "Enter a key first."; input.focus(); return; }
+          go.disabled = true; input.disabled = true;
+          statusText.textContent = "Checking...";
+          setTimeout(function () {
+            store(keyName(p.name), key);
+            input.value = "";
+            renderProviders(); renderNotes();
+            var again = wrap.querySelector('[data-provider="' + p.name + '"] .linkbtn');
+            if (again) again.focus();
+          }, 500);
+        });
+        row.appendChild(form);
+      } else {
+        var dis = el("button", "linkbtn", "Disconnect");
+        dis.type = "button";
+        dis.setAttribute("aria-label", "Disconnect " + p.name);
+        dis.addEventListener("click", function () {
+          store(keyName(p.name), null);
+          renderProviders(); renderNotes();
+          var inp = wrap.querySelector('[data-provider="' + p.name + '"] input');
+          if (inp) inp.focus();
+        });
+        status.appendChild(dis);
+      }
+      row.appendChild(status);
+      wrap.appendChild(row);
+    });
+  }
+  function openConnect() {
+    lastFocus = document.activeElement;
+    renderProviders();
+    $("connect-overlay").hidden = false;
+    var first = $("providers").querySelector("input") || $("connect-close");
+    first.focus();
+  }
+  function closeConnect() {
+    $("connect-overlay").hidden = true;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $("connect-open").addEventListener("click", openConnect);
+  $("connect-close").addEventListener("click", closeConnect);
+  $("connect-overlay").addEventListener("mousedown", function (e) { if (e.target === this) closeConnect(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !$("connect-overlay").hidden) closeConnect();
+  });
+
+  /* ---------- Iteration 2: backend client ---------- */
+  function api(method, url, body, isForm) {
+    var opts = { method: method, headers: {} };
+    if (body && !isForm) { opts.headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(body); }
+    if (isForm) opts.body = body;
+    return fetch(url, opts).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (data) {
+        if (!r.ok) throw new Error(data.error || ("HTTP " + r.status));
+        return data;
+      });
+    });
+  }
+  function uploadFile(slug, file) {
+    var fd = new FormData();
+    fd.append("file", file, file.name);
+    return api("POST", "/api/projects/" + slug + "/upload", fd, true).then(function (d) { return d.name; });
+  }
+  /* ---------- Iteration 8: the real loop, run by the hub ---------- */
+  function startLoop(vision) {
+    var sendBtn = $("ask-send");
+    sendBtn.disabled = true;
+    $("ask-hint").textContent = "";
+    var slug;
+    api("POST", "/api/projects", { vision: vision })
+      .then(function (d) {
+        slug = d.slug;
+        var files = state.pending.slice();
+        state.pending = [];
+        state.files = [];
+        return files.reduce(function (p, f) {
+          return p.then(function () { return uploadFile(slug, f).then(function (name) { state.files.push(name); }); });
+        }, Promise.resolve());
+      })
+      .then(function () {
+        return api("POST", "/api/projects/" + slug + "/ask",
+                   { vision: vision, prompts_by: $("prompts-by").value, build_with: $("build-with").value });
+      })
+      .then(function () {
+        state.slug = slug;
+        history.replaceState(null, "", "#" + slug);      /* reload or come back later: the page reopens this project */
+        live.seen = 0; live.asked = null; live.reported = null;
+        showWorkspace(vision);
+        $("files").hidden = false;
+        startPolling();
+      })
+      .catch(function (err) { $("ask-hint").textContent = "Could not start: " + err.message; })
+      .then(function () { sendBtn.disabled = false; });
+  }
+  var live = { seen: 0, asked: null, reported: null, view: null };
+  function isWaiting(st) { return /^waiting|WAITING FOR ANSWERS/i.test((st && st.state) || ""); }
+  function stopPolling() { if (state.poll) { clearInterval(state.poll); state.poll = null; } }
+  function startPolling() { stopPolling(); refreshStatus(); state.poll = setInterval(refreshStatus, 2000); }
+  function fileUrl(rel) { return "/api/projects/" + state.slug + "/files/" + rel.split("/").map(encodeURIComponent).join("/"); }
+  function renderProjectFiles(files) {
+    var wrap = $("file-groups");
+    wrap.innerHTML = "";
+    [["input/", "What went in (input/)"], ["work/", "What happened (work/)"], ["output/", "What came out (output/)"]].forEach(function (g) {
+      var box = el("div", "file-group");
+      box.appendChild(el("div", "file-group-title", g[1]));
+      var mine = files.filter(function (f) { return f.indexOf(g[0]) === 0 && f.indexOf("/_") < 0 && f.indexOf("/.staging") < 0; });
+      var ul = el("ul");
+      if (!mine.length) ul.appendChild(el("li", "why-empty", "Nothing yet"));
+      mine.forEach(function (f) {
+        var li = el("li"), a = el("a", null, f.slice(g[0].length));
+        a.href = fileUrl(f); a.target = "_blank"; a.rel = "noopener";
+        li.appendChild(a); ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      wrap.appendChild(box);
+    });
+  }
+  function who(role) {          /* "planner (claude)" -> "Planner (Claude)"; the hub is plain Python */
+    return role.replace(/^\w/, function (c) { return c.toUpperCase(); }).replace(/\(claude\)/, "(Claude)");
+  }
+  function liveSteps(v) {
+    var st = (v.status || {}), running = st.state === "running";
+    if (!v.steps.length) {
+      return [{ title: isWaiting(st) ? "Waiting for your answers" : "Planning", status: "current", kind: "build",
+                prompt: isWaiting(st) ? "The planner asked a question before planning. Answer it in the chat."
+                                               : "The planner is reading the profile of your file and writing the plan.",
+                result: st.reason || "Starting.", live: true, details: [], check: null }];
+    }
+    var current = false;
+    return v.steps.map(function (s) {
+      var c = s.check, passed = c && /^PASS/i.test(c.verdict), failed = c && /^FAIL/i.test(c.verdict);
+      var status = passed ? "done" : "pending";
+      if (!passed && !current && (running || failed)) { status = "current"; current = true; }
+      return { title: s.title.replace(/\.$/, ""), status: status, kind: "build", live: true,
+               prompt: s.prompt || "Not written yet. The planner writes this prompt when the step before it has passed.",
+               fix: s.fix_prompt, details: s.details, check: c,
+               result: passed ? "Passed. Its output was released." : failed ? "Failed its check." :
+                       s.prompt ? "Being built and checked." : "Not started." };
+    });
+  }
+  function renderLive(v) {
+    live.view = v;
+    var keep = state.selected;
+    state.steps = liveSteps(v);
+    var cur = state.steps.findIndex(function (s) { return s.status === "current"; });
+    state.selected = keep < state.steps.length && live.chosen ? keep : (cur >= 0 ? cur : state.steps.length - 1);
+    renderAll();
+    /* the conversation, in plain words, as it happens */
+    v.conversation.slice(live.seen).forEach(function (c) {
+      var role = /^you\b/.test(c.who) ? "user" : "planner";
+      addMessage(role, c.what, null, role === "user" ? "You to " + c.to : who(c.who) + " to " + c.to);
+    });
+    live.seen = v.conversation.length;
+    var st = v.status || {};
+    if (isWaiting(st) && v.questions.length && live.asked !== JSON.stringify(v.questions)) {
+      live.asked = JSON.stringify(v.questions);
+      askQuestions(v.questions);
+    }
+    if ((st.state === "done" || st.state === "failed") && v.report && live.reported !== st.ended) {
+      live.reported = st.ended;
+      var m = addMessage("planner", (st.state === "done" ? "Done. " : "Stopped. ") + "Here is the report.", null, "Distill hub");
+      m.appendChild(el("div", "summary-text", v.report));
+      if (v.files.indexOf("output/index.html") >= 0) {
+        var a = el("a", null, "Open the page it built");
+        a.href = fileUrl("output/index.html"); a.target = "_blank"; a.rel = "noopener";
+        m.appendChild(a);
+      }
+    }
+  }
+  function askQuestions(qs) {
+    var m = addMessage("planner", "Before going on, the planner needs your answer" + (qs.length > 1 ? "s" : "") +
+                       ". Nothing has been built yet.", null, "Planner (Claude) to you");
+    var form = el("form", "answers");
+    form.setAttribute("autocomplete", "off");
+    qs.forEach(function (q) {
+      var lab = el("label", "answer");
+      lab.appendChild(el("span", "q", q.n + ". " + q.text));
+      var box = el("textarea");
+      box.rows = 2; box.setAttribute("data-n", q.n); box.setAttribute("aria-label", "Answer to question " + q.n);
+      lab.appendChild(box);
+      form.appendChild(lab);
+    });
+    var go = el("button", "btn primary", "Send answers");
+    go.type = "submit";
+    form.appendChild(go);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var answers = {}, missing = 0;
+      Array.prototype.forEach.call(form.querySelectorAll("textarea"), function (b) {
+        if (b.value.trim()) answers[b.getAttribute("data-n")] = b.value.trim(); else missing++;
+      });
+      if (!Object.keys(answers).length) { $("hint").textContent = "Type an answer first."; return; }
+      go.disabled = true;
+      api("POST", "/api/projects/" + state.slug + "/answers", { answers: answers }).then(function () {
+        $("hint").textContent = missing ? "Saved. Unanswered questions stay open." : "";
+        Array.prototype.forEach.call(form.querySelectorAll("textarea"), function (b) { b.disabled = true; });
+        go.textContent = "Sent";
+      }, function (err) { go.disabled = false; $("hint").textContent = "Could not save: " + err.message; });
+    });
+    m.appendChild(form);
+  }
+  function refreshStatus() {
+    if (!state.slug) return;
+    var slug = state.slug;
+    api("GET", "/api/projects/" + slug + "/view").then(function (v) {
+      if (slug !== state.slug) return;
+      var st = v.status || {}, line = $("loop-status");
+      line.innerHTML = "";
+      line.appendChild(document.createTextNode("Status: "));
+      line.appendChild(el("b", null, st.state || (v.hub ? "handed to the hub" : "no hub running")));
+      line.appendChild(document.createTextNode(" - " + (st.reason || "The hub picks it up within a few seconds.") +
+                                               " Project: projects/" + slug + "/"));
+      renderProjectFiles(v.files || []);
+      renderLive(v);
+      if (st.state === "done" || st.state === "failed" || st.state === "stopped") stopPolling();
+    }).catch(function (err) {
+      $("loop-status").textContent = "Status: could not reach the server (" + err.message + ").";
+    });
+  }
+
+  /* Reopen a project from the address (#slug), for example after a reload. */
+  if (API && /^#[a-z0-9-]+$/.test(location.hash)) {
+    var again = location.hash.slice(1);
+    api("GET", "/api/projects/" + again + "/view").then(function (v) {
+      state.slug = again;
+      live.seen = 0; live.asked = null; live.reported = null;
+      showWorkspace(v.ask || again);
+      $("files").hidden = false;
+      startPolling();
+    }, function () { history.replaceState(null, "", location.pathname); });
+  }
+  renderNotes();
+})();
+</script>
+</body>
+</html>

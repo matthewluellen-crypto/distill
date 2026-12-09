@@ -1,0 +1,453 @@
+{
+  "file": "shop-messy.xlsx",
+  "kind": "xlsx",
+  "date_system": "1900",
+  "sheets": [
+    {
+      "file": "shop-messy.xlsx, sheet Sales",
+      "row_count": 1480,
+      "columns": [
+        {
+          "name": "date",
+          "type": "date",
+          "missing": 0
+        },
+        {
+          "name": "product",
+          "type": "text",
+          "missing": 0
+        },
+        {
+          "name": "channel",
+          "type": "text",
+          "missing": 0
+        },
+        {
+          "name": "units",
+          "type": "integer",
+          "missing": 0,
+          "min": 0,
+          "max": 26
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "missing": 14,
+          "min": 3.0,
+          "max": 5.25
+        },
+        {
+          "name": "weekday",
+          "type": "text",
+          "missing": 0
+        },
+        {
+          "name": "day_type",
+          "type": "text",
+          "missing": 0
+        }
+      ],
+      "sample_rows": [
+        {
+          "date": "2026-11-01",
+          "product": "Latte",
+          "channel": "in-store",
+          "units": "23",
+          "price": "4.75",
+          "weekday": "Sunday",
+          "day_type": "weekend"
+        },
+        {
+          "date": "2026-11-01",
+          "product": "Latte",
+          "channel": "takeaway",
+          "units": "13",
+          "price": "4.75",
+          "weekday": "Sunday",
+          "day_type": "weekend"
+        },
+        {
+          "date": "2026-11-01",
+          "product": "Latte",
+          "channel": "delivery",
+          "units": "16",
+          "price": "5.25",
+          "weekday": "Sunday",
+          "day_type": "weekend"
+        },
+        {
+          "date": "2026-11-01",
+          "product": "Capuccino",
+          "channel": "in-store",
+          "units": "13",
+          "price": "4.5",
+          "weekday": "Sunday",
+          "day_type": "weekend"
+        },
+        {
+          "date": "2026-11-01",
+          "product": "Cappuccino",
+          "channel": "takeaway",
+          "units": "8",
+          "price": "4.5",
+          "weekday": "Sunday",
+          "day_type": "weekend"
+        },
+        {
+          "date": "2026-11-01",
+          "product": "Cappuccino",
+          "channel": "delivery",
+          "units": "10",
+          "price": "5",
+          "weekday": "Sunday",
+          "day_type": "weekend"
+        },
+        {
+          "date": "2026-11-01",
+          "product": "Drip Coffee",
+          "channel": "in-store",
+          "units": "18",
+          "price": "3",
+          "weekday": "Sunday",
+          "day_type": "weekend"
+        },
+        {
+          "date": "2026-11-01",
+          "product": "Drip Coffee",
+          "channel": "takeaway",
+          "units": "9",
+          "price": "3",
+          "weekday": "Sunday",
+          "day_type": "weekend"
+        },
+        {
+          "date": "2026-11-01",
+          "product": "Drip Coffee",
+          "channel": "delivery",
+          "units": "11",
+          "price": "3.5",
+          "weekday": "Sunday",
+          "day_type": "weekend"
+        },
+        {
+          "date": "2026-11-01",
+          "product": "Cold Brew",
+          "channel": "in-store",
+          "units": "10",
+          "price": "4.25",
+          "weekday": "Sunday",
+          "day_type": "weekend"
+        }
+      ],
+      "note": "Computed by the Distill hub in plain Python from the .xlsx file. Sample rows are the first 10 data rows. Dates are YYYY-MM-DD. Formula cells hold the result saved in the file; no formula was evaluated. Cleaned before profiling: exact duplicate rows removed (row_count is after that), text dates read as YYYY-MM-DD where possible, and the columns weekday and day_type added from the date. distinct_values gives a count per value for short text columns, not rows.",
+      "sheet": "Sales",
+      "usable": true,
+      "unreadable_cells": [],
+      "unreadable_cell_count": 0,
+      "cleaning": {
+        "rows_in_file": 1488,
+        "duplicate_rows_removed": 8,
+        "duplicate_rows": [
+          {
+            "row": 22,
+            "copy_of_row": 18
+          },
+          {
+            "row": 134,
+            "copy_of_row": 132
+          },
+          {
+            "row": 216,
+            "copy_of_row": 212
+          },
+          {
+            "row": 229,
+            "copy_of_row": 225
+          },
+          {
+            "row": 273,
+            "copy_of_row": 271
+          },
+          {
+            "row": 305,
+            "copy_of_row": 304
+          },
+          {
+            "row": 411,
+            "copy_of_row": 409
+          },
+          {
+            "row": 945,
+            "copy_of_row": 944
+          }
+        ],
+        "rows_after_cleaning": 1480,
+        "date_columns": [
+          "date"
+        ],
+        "text_dates_parsed": 114,
+        "text_dates_unreadable": 0,
+        "derived_columns": [
+          "weekday",
+          "day_type"
+        ]
+      },
+      "distinct_values": {
+        "product": [
+          {
+            "value": "Blueberry Muffin",
+            "rows": 205
+          },
+          {
+            "value": "Caffe Latte",
+            "rows": 24
+          },
+          {
+            "value": "Cappuccino",
+            "rows": 183
+          },
+          {
+            "value": "Capuccino",
+            "rows": 29
+          },
+          {
+            "value": "Cold Brew",
+            "rows": 178
+          },
+          {
+            "value": "Cold brew",
+            "rows": 41
+          },
+          {
+            "value": "Croissant",
+            "rows": 209
+          },
+          {
+            "value": "Drip Coffee",
+            "rows": 206
+          },
+          {
+            "value": "Hot Chocolate",
+            "rows": 212
+          },
+          {
+            "value": "Latte",
+            "rows": 169
+          },
+          {
+            "value": "latte",
+            "rows": 24
+          }
+        ],
+        "channel": [
+          {
+            "value": "delivery",
+            "rows": 496
+          },
+          {
+            "value": "in-store",
+            "rows": 485
+          },
+          {
+            "value": "takeaway",
+            "rows": 499
+          }
+        ],
+        "weekday": [
+          {
+            "value": "Friday",
+            "rows": 193
+          },
+          {
+            "value": "Monday",
+            "rows": 214
+          },
+          {
+            "value": "Saturday",
+            "rows": 211
+          },
+          {
+            "value": "Sunday",
+            "rows": 227
+          },
+          {
+            "value": "Thursday",
+            "rows": 215
+          },
+          {
+            "value": "Tuesday",
+            "rows": 207
+          },
+          {
+            "value": "Wednesday",
+            "rows": 213
+          }
+        ],
+        "day_type": [
+          {
+            "value": "weekday",
+            "rows": 1042
+          },
+          {
+            "value": "weekend",
+            "rows": 438
+          }
+        ]
+      }
+    },
+    {
+      "file": "shop-messy.xlsx, sheet Costs",
+      "row_count": 7,
+      "columns": [
+        {
+          "name": "product",
+          "type": "text",
+          "missing": 0
+        },
+        {
+          "name": "cost_per_unit",
+          "type": "number",
+          "missing": 0,
+          "min": 0.55,
+          "max": 1.4
+        },
+        {
+          "name": "units_bought",
+          "type": "integer",
+          "missing": 0,
+          "min": 300,
+          "max": 2600
+        },
+        {
+          "name": "total_cost",
+          "type": "integer",
+          "missing": 0,
+          "min": 375,
+          "max": 3510
+        }
+      ],
+      "sample_rows": [
+        {
+          "product": "Latte",
+          "cost_per_unit": "1.35",
+          "units_bought": "2600",
+          "total_cost": "3510"
+        },
+        {
+          "product": "Cappuccino",
+          "cost_per_unit": "1.2",
+          "units_bought": "1500",
+          "total_cost": "1800"
+        },
+        {
+          "product": "Drip Coffee",
+          "cost_per_unit": "0.55",
+          "units_bought": "1900",
+          "total_cost": "1045"
+        },
+        {
+          "product": "Cold Brew",
+          "cost_per_unit": "0.95",
+          "units_bought": "700",
+          "total_cost": "665"
+        },
+        {
+          "product": "Croissant",
+          "cost_per_unit": "1.4",
+          "units_bought": "1300",
+          "total_cost": "1820"
+        },
+        {
+          "product": "Blueberry muffin",
+          "cost_per_unit": "1.1",
+          "units_bought": "850",
+          "total_cost": "935"
+        },
+        {
+          "product": "Chai Latte",
+          "cost_per_unit": "1.25",
+          "units_bought": "300",
+          "total_cost": "375"
+        }
+      ],
+      "note": "Computed by the Distill hub in plain Python from the .xlsx file. Sample rows are the first 10 data rows. Dates are YYYY-MM-DD. Formula cells hold the result saved in the file; no formula was evaluated. Cleaned before profiling: exact duplicate rows removed (row_count is after that), text dates read as YYYY-MM-DD where possible. distinct_values gives a count per value for short text columns, not rows.",
+      "sheet": "Costs",
+      "usable": true,
+      "formula_columns": [
+        {
+          "column": "total_cost",
+          "formula_cells": 7,
+          "values": "the cached results saved in the file"
+        }
+      ],
+      "unreadable_cells": [],
+      "unreadable_cell_count": 0,
+      "cleaning": {
+        "rows_in_file": 7,
+        "duplicate_rows_removed": 0,
+        "duplicate_rows": [],
+        "rows_after_cleaning": 7,
+        "date_columns": [],
+        "text_dates_parsed": 0,
+        "text_dates_unreadable": 0,
+        "derived_columns": []
+      },
+      "distinct_values": {
+        "product": [
+          {
+            "value": "Blueberry muffin",
+            "rows": 1
+          },
+          {
+            "value": "Cappuccino",
+            "rows": 1
+          },
+          {
+            "value": "Chai Latte",
+            "rows": 1
+          },
+          {
+            "value": "Cold Brew",
+            "rows": 1
+          },
+          {
+            "value": "Croissant",
+            "rows": 1
+          },
+          {
+            "value": "Drip Coffee",
+            "rows": 1
+          },
+          {
+            "value": "Latte",
+            "rows": 1
+          }
+        ]
+      }
+    }
+  ],
+  "only_on_one_sheet": [
+    {
+      "column": "product",
+      "sheets": [
+        "Sales",
+        "Costs"
+      ],
+      "only_on": {
+        "Sales": [
+          "Blueberry Muffin",
+          "Caffe Latte",
+          "Capuccino",
+          "Cold brew",
+          "Hot Chocolate",
+          "latte"
+        ],
+        "Costs": [
+          "Blueberry muffin",
+          "Chai Latte"
+        ]
+      }
+    }
+  ],
+  "note": "One profile per sheet, written by the Distill hub in plain Python. A sheet marked usable false cannot be used, for the reason given."
+}

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distill - hub status</title>
+<style>
+  :root {
+    --bg: #faf9f7; --card: #ffffff; --ink: #1d1c1a; --muted: #6b6862; --line: #e4e1db;
+    --ok: #1f7a4d; --ok-bg: #e6f4ec; --bad: #b3261e; --bad-bg: #fbe9e7; --run: #8a5a00; --run-bg: #fdf3de;
+    --off: #6b6862; --off-bg: #eeece8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161514; --card: #1f1e1c; --ink: #ecebe8; --muted: #a29f98; --line: #34322f;
+      --ok: #6fcf97; --ok-bg: #1d3328; --bad: #f28b82; --bad-bg: #3a201e; --run: #f2c46d; --run-bg: #3a2f17;
+      --off: #a29f98; --off-bg: #2a2926;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 20px 60px; }
+  header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; font-weight: 650; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 28px 0 10px; }
+  .pill { display: inline-block; white-space: nowrap; padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+  .pill.ok { color: var(--ok); background: var(--ok-bg); }
+  .pill.bad { color: var(--bad); background: var(--bad-bg); }
+  .pill.run { color: var(--run); background: var(--run-bg); }
+  .pill.off { color: var(--off); background: var(--off-bg); }
+  .muted { color: var(--muted); }
+  .spacer { flex: 1; }
+  button { font: inherit; font-size: 13.5px; padding: 6px 14px; border-radius: 8px; cursor: pointer;
+           border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  button.armed { border-color: var(--bad); color: var(--bad); }
+  button:disabled { opacity: .45; cursor: default; }
+  .banner { margin-top: 18px; padding: 12px 14px; border-radius: 10px; background: var(--off-bg); color: var(--ink);
+            font-weight: 600; display: none; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  dl { display: grid; grid-template-columns: 110px 1fr; gap: 6px 14px; margin: 0; }
+  dt { color: var(--muted); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+  td.when { white-space: nowrap; }
+  a { color: inherit; }
+  .links a { margin-right: 10px; white-space: nowrap; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 26px; }
+  body.stale .live { filter: grayscale(1); opacity: .55; }
+  body.stale .banner { display: block; }
+  @media (max-width: 600px) { .hide-sm { display: none; } dl { grid-template-columns: 90px 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Distill hub</h1>
+    <span id="hub-pill" class="pill off">Checking...</span>
+    <span id="hub-checkin" class="muted"></span>
+    <span class="spacer"></span>
+    <button id="stop" type="button" disabled>Stop hub</button>
+  </header>
+  <div id="banner" class="banner" role="status"></div>
+
+  <div class="live">
+    <h2>What ran last</h2>
+    <div class="card" id="last"><span class="muted">No run yet.</span></div>
+
+    <h2>Projects</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th>Project</th><th>Result</th><th class="hide-sm">Ended</th><th>Files</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="4" class="muted">Loading...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="note">This page only reads. Each project's work/summary.md is the lasting record; this is a view of it.
+    It checks again every 3 seconds.</p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var POLL_MS = 3000;
+  var armedUntil = 0;
+  var hubAlive = false;
+
+  function el(tag, text, cls) {
+    var e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    if (cls) e.className = cls;
+    return e;
+  }
+  function hhmm(stamp) { return stamp ? String(stamp).slice(11, 16) : "unknown"; }
+  function fileUrl(slug, rel) {
+    return "/api/projects/" + encodeURIComponent(slug) + "/files/" + rel.split("/").map(encodeURIComponent).join("/");
+  }
+  function link(slug, rel, label) {
+    var a = el("a", label || rel.replace(/^output\//, ""));
+    a.href = fileUrl(slug, rel);
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+  }
+  function resultPill(st) {
+    if (!st) return el("span", "No status yet", "pill off");
+    if (st.state === "running") return el("span", "Running: " + (st.step || ""), "pill run");
+    if (st.state === "done") return el("span", "PASS", "pill ok");
+    if (st.state === "failed") return el("span", "FAIL", "pill bad");
+    if (st.state === "stopped before finishing") return el("span", "Stopped before finishing", "pill off");
+    if (st.state === "waiting") return el("span", "Waiting for ask.md", "pill off");
+    if (st.state === "WAITING FOR ANSWERS") return el("span", "Waiting for answers in ask.md", "pill off");
+    return el("span", st.state || "Unknown", "pill off");
+  }
+
+  function renderHub(hub) {
+    var pill = document.getElementById("hub-pill");
+    var checkin = document.getElementById("hub-checkin");
+    var banner = document.getElementById("banner");
+    hubAlive = !!hub.alive;
+    if (hub.alive) {
+      pill.textContent = "Running"; pill.className = "pill ok";
+      checkin.textContent = "Last check-in " + String(hub.last_checkin).slice(11, 19);
+      document.body.classList.remove("stale");
+    } else {
+      pill.textContent = "Stopped"; pill.className = "pill off";
+      checkin.textContent = hub.seen ? "Last check-in " + String(hub.last_checkin).slice(11, 19) : "";
+      banner.textContent = hub.seen ? "Hub stopped. Last heard from at " + hhmm(hub.last_checkin) + "."
+                                    : "Hub stopped. It has not run yet. Double-click Start Distill.command to start it.";
+      document.body.classList.add("stale");
+    }
+    var stop = document.getElementById("stop");
+    stop.disabled = !hub.alive;
+    if (!hub.alive) { armedUntil = 0; stop.textContent = "Stop hub"; stop.classList.remove("armed"); }
+  }
+
+  function renderLast(data) {
+    var box = document.getElementById("last");
+    box.textContent = "";
+    var p = data.projects.filter(function (x) { return x.slug === data.last_run; })[0];
+    if (!p) { box.appendChild(el("span", "No run yet.", "muted")); return; }
+    var st = p.status;
+    var dl = el("dl");
+    function row(k, v) { dl.appendChild(el("dt", k)); var d = el("dd"); if (typeof v === "string") d.textContent = v; else d.appendChild(v); dl.appendChild(d); }
+    row("Project", st.project || p.slug);
+    row("Request", st.request || "");
+    row("Started", st.started || "");
+    row("Ended", st.ended || (st.state === "running" ? "still running" : ""));
+    row("Result", resultPill(st));
+    row("Reason", st.reason || "");
+    var links = el("span", null, "links");
+    if (p.summary) links.appendChild(link(p.slug, "work/summary.md", "summary.md"));
+    p.outputs.forEach(function (f) { links.appendChild(link(p.slug, f)); });
+    if (!links.childNodes.length) links.textContent = "none yet";
+    row("Files", links);
+    box.appendChild(dl);
+  }
+
+  function renderRows(data) {
+    var body = document.getElementById("rows");
+    body.textContent = "";
+    var list = data.projects.slice().sort(function (a, b) {
+      var x = (a.status && (a.status.started || "")) || "", y = (b.status && (b.status.started || "")) || "";
+      return x < y ? 1 : x > y ? -1 : a.slug.localeCompare(b.slug);
+    });
+    if (!list.length) { var tr0 = el("tr"); var td0 = el("td", "No projects yet.", "muted"); td0.colSpan = 4; tr0.appendChild(td0); body.appendChild(tr0); return; }
+    list.forEach(function (p) {
+      var tr = el("tr");
+      var name = el("td"); name.appendChild(el("div", p.slug));
+      if (p.status && p.status.reason && p.status.state !== "done") name.appendChild(el("div", p.status.reason, "muted"));
+      tr.appendChild(name);
+      var res = el("td"); res.appendChild(resultPill(p.status)); tr.appendChild(res);
+      tr.appendChild(el("td", (p.status && p.status.ended) || "", "hide-sm muted when"));
+      var files = el("td", null, "links");
+      if (p.summary) files.appendChild(link(p.slug, "work/summary.md", "summary.md"));
+      p.outputs.forEach(function (f) { files.appendChild(link(p.slug, f)); });
+      tr.appendChild(files);
+      body.appendChild(tr);
+    });
+  }
+
+  function refresh() {
+    fetch("/api/status", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) { renderHub(data.hub); renderLast(data); renderRows(data); })
+      .catch(function () {
+        hubAlive = false;
+        var pill = document.getElementById("hub-pill");
+        pill.textContent = "Not answering"; pill.className = "pill off";
+        document.getElementById("banner").textContent =
+          "The status server is not answering. Start it with: python3 ~/Desktop/distill/server.py";
+        document.getElementById("stop").disabled = true;
+        document.body.classList.add("stale");
+      });
+  }
+
+  document.getElementById("stop").addEventListener("click", function () {
+    var stop = this;
+    if (!hubAlive) return;
+    if (Date.now() > armedUntil) {           // first click arms, second click within 5 seconds stops
+      armedUntil = Date.now() + 5000;
+      stop.textContent = "Click again to stop";
+      stop.classList.add("armed");
+      setTimeout(function () { if (Date.now() > armedUntil) { stop.textContent = "Stop hub"; stop.classList.remove("armed"); } }, 5100);
+      return;
+    }
+    armedUntil = 0;
+    stop.disabled = true;
+    stop.textContent = "Stopping...";
+    fetch("/api/hub/stop", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
+      .finally(function () { stop.classList.remove("armed"); setTimeout(refresh, 800); });
+  });
+
+  refresh();
+  setInterval(refresh, POLL_MS);
+})();
+</script>
+</body>
+</html>

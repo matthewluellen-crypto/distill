@@ -1,0 +1,61 @@
+{
+  "source": "hub: wknd_units_by_product_dec minus wknd_units_by_product_nov",
+  "recipe": "change: wknd_units_by_product_dec - wknd_units_by_product_nov",
+  "from": [
+    "work/results/wknd_units_by_product_dec.json",
+    "work/results/wknd_units_by_product_nov.json"
+  ],
+  "result": {
+    "columns": [
+      "product",
+      "wknd_units_by_product_nov",
+      "wknd_units_by_product_dec",
+      "change"
+    ],
+    "rows": [
+      {
+        "product": "Drip Coffee",
+        "wknd_units_by_product_nov": 302,
+        "wknd_units_by_product_dec": 133,
+        "change": -169
+      },
+      {
+        "product": "Latte",
+        "wknd_units_by_product_nov": 374,
+        "wknd_units_by_product_dec": 255,
+        "change": -119
+      },
+      {
+        "product": "Cold Brew",
+        "wknd_units_by_product_nov": 171,
+        "wknd_units_by_product_dec": 53,
+        "change": -118
+      },
+      {
+        "product": "Blueberry Muffin",
+        "wknd_units_by_product_nov": 131,
+        "wknd_units_by_product_dec": 72,
+        "change": -59
+      },
+      {
+        "product": "Cappuccino",
+        "wknd_units_by_product_nov": 207,
+        "wknd_units_by_product_dec": 151,
+        "change": -56
+      },
+      {
+        "product": "Croissant",
+        "wknd_units_by_product_nov": 168,
+        "wknd_units_by_product_dec": 115,
+        "change": -53
+      },
+      {
+        "product": "Hot Chocolate",
+        "wknd_units_by_product_nov": 74,
+        "wknd_units_by_product_dec": 88,
+        "change": 14
+      }
+    ],
+    "measure": "units"
+  }
+}

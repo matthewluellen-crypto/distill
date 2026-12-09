@@ -1,0 +1,14 @@
+{
+  "source": "hub: wknd_days_dec minus wknd_days_nov",
+  "recipe": "change: wknd_days_dec - wknd_days_nov",
+  "from": [
+    "work/results/wknd_days_dec.json",
+    "work/results/wknd_days_nov.json"
+  ],
+  "result": {
+    "earlier": 9,
+    "later": 8,
+    "change": -1,
+    "measure": ""
+  }
+}

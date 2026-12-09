@@ -1,0 +1,7777 @@
+{
+ "format": 2,
+ "about": "Answer key for the Greenleaf workbook (tests/messy2/greenleaf-orders.xlsx), written by tests/build_messy_shop2_xlsx.py. The Distill hub and its models never read this file.",
+ "truth": [
+  "Golden Pothos is Pothos; Ceramic Pot (Catalog) is Ceramic Pot 6in (Orders); the other variants differ in capitals or one character.",
+  "Slash dates are month first (a US till).",
+  "'pending' is not a date and is never guessed.",
+  "The TOTAL row is not a sale.",
+  "Returns are real rows with Qty -1."
+ ],
+ "answers_the_owner_would_give": [
+  "Golden Pothos and Pothos are the same plant. Ceramic Pot on the Catalog sheet is the Ceramic Pot 6in.",
+  "Dates with slashes are month first (07/03/2026 is 3 July 2026).",
+  "TOTAL is the till's total row, not a sale: leave it out.",
+  "Returns (Qty -1) are real: count them, so sales are net of returns."
+ ],
+ "cleaning": {
+  "alias_columns": [
+   "Item"
+  ],
+  "variants": {
+   "Monstera Deliciosa": [
+    "Monstera Deliciosa",
+    "monstera deliciosa",
+    "Monstera deliciosa"
+   ],
+   "Fiddle Leaf Fig": [
+    "Fiddle Leaf Fig",
+    "Fiddle-Leaf Fig"
+   ],
+   "Pothos": [
+    "Pothos",
+    "Golden Pothos"
+   ],
+   "ZZ Plant": [
+    "ZZ Plant",
+    "Zz Plant"
+   ],
+   "Ceramic Pot 6in": [
+    "Ceramic Pot 6in",
+    "Ceramic Pot"
+   ]
+  },
+  "sheets": {
+   "Orders": {
+    "rows_in_file": 1092,
+    "duplicate_rows_removed": 7,
+    "rows_after_cleaning": 1084,
+    "text_dates_parsed": 131,
+    "text_dates_unreadable": 3,
+    "missing_values": {
+     "Order Date": 3,
+     "Unit Price": 10,
+     "Channel": 5,
+     "weekday": 3,
+     "day_type": 3
+    },
+    "total_rows_removed": 1,
+    "text_cells_trimmed": 0
+   },
+   "Catalog": {
+    "rows_in_file": 8,
+    "duplicate_rows_removed": 0,
+    "rows_after_cleaning": 8,
+    "text_dates_parsed": 0,
+    "text_dates_unreadable": 0,
+    "missing_values": {}
+   }
+  },
+  "slash_dates": 60,
+  "qty_as_text": 12,
+  "spelling_counts": {
+   "Monstera Deliciosa": 91,
+   "Fiddle Leaf Fig": 112,
+   "Pothos": 102,
+   "Peace Lily": 144,
+   "Ceramic Pot 6in": 146,
+   "Snake Plant": 147,
+   "ZZ Plant": 121,
+   "Succulent Trio": 145,
+   "Golden Pothos": 27,
+   "Zz Plant": 17,
+   "Fiddle-Leaf Fig": 18,
+   "monstera deliciosa": 19,
+   "Monstera deliciosa": 1,
+   "Ceramic Pot": 1,
+   "Calathea": 1
+  },
+  "only_on_one_sheet": {
+   "Item": {
+    "Orders": [
+     "Succulent Trio"
+    ],
+    "Catalog": [
+     "Calathea"
+    ]
+   }
+  }
+ },
+ "tables": {
+  "Orders": {
+   "columns": [
+    "Order Date",
+    "Item",
+    "Qty",
+    "Unit Price",
+    "Channel"
+   ],
+   "date_column": "Order Date",
+   "rows": [
+    [
+     "2026-06-01",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-06-01",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-06-01",
+     "Pothos",
+     4,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-06-01",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-06-01",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-06-02",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-06-02",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-06-02",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-06-02",
+     "Peace Lily",
+     3,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-06-02",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-06-02",
+     "Pothos",
+     4,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-06-02",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-06-02",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-06-02",
+     "Peace Lily",
+     1,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-06-02",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-06-02",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-06-03",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-06-03",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-06-03",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-06-03",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-06-03",
+     "ZZ Plant",
+     -1,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-06-03",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-06-03",
+     "Succulent Trio",
+     2,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-06-03",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-06-03",
+     "Pothos",
+     4,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-06-03",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-06-03",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-06-04",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-06-04",
+     "Pothos",
+     3,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-06-04",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-06-04",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     null,
+     "Succulent Trio",
+     3,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-06-04",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-06-04",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-06-04",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-06-04",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-06-04",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-06-04",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-06-05",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-06-05",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-06-05",
+     "Pothos",
+     2,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-06-05",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-06-05",
+     "Succulent Trio",
+     3,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-06-05",
+     "ZZ Plant",
+     2,
+     null,
+     "web"
+    ],
+    [
+     "2026-06-05",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-06-06",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-06-06",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-06-06",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-06-06",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-06-06",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-06-06",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-06-06",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-06-06",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-06-06",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-06-06",
+     "Fiddle Leaf Fig",
+     7,
+     45.0,
+     "market"
+    ],
+    [
+     "2026-06-06",
+     "Pothos",
+     11,
+     18.0,
+     "market"
+    ],
+    [
+     "2026-06-06",
+     "Peace Lily",
+     7,
+     22.0,
+     "market"
+    ],
+    [
+     "2026-06-06",
+     "Succulent Trio",
+     10,
+     15.0,
+     "market"
+    ],
+    [
+     "2026-06-07",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-06-07",
+     "Pothos",
+     2,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-06-07",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-06-07",
+     "ZZ Plant",
+     3,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-06-07",
+     "Succulent Trio",
+     2,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-06-07",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-06-07",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-06-07",
+     "Peace Lily",
+     1,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-06-08",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-06-08",
+     "Pothos",
+     2,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-06-08",
+     "ZZ Plant",
+     1,
+     29.0,
+     null
+    ],
+    [
+     "2026-06-08",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-06-08",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-06-09",
+     "Pothos",
+     3,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-06-09",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-06-09",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-06-09",
+     "Succulent Trio",
+     4,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-06-09",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-06-09",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-06-09",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-06-09",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-06-09",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-06-09",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-06-10",
+     "Monstera Deliciosa",
+     1,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-06-10",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-06-10",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-06-10",
+     "Succulent Trio",
+     3,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-06-10",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-06-10",
+     "ZZ Plant",
+     1,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-06-10",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-06-10",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-06-11",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-06-11",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-06-11",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-06-11",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-06-11",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-06-11",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-06-11",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-06-11",
+     "Pothos",
+     2,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-06-11",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-06-11",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-06-11",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-06-12",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-06-12",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-06-12",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-06-12",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-06-12",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-06-12",
+     "ZZ Plant",
+     1,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-06-13",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-06-13",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-06-13",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-06-13",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-06-13",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-06-13",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-06-13",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-06-13",
+     "Pothos",
+     8,
+     18.0,
+     "market"
+    ],
+    [
+     "2026-06-13",
+     "Peace Lily",
+     8,
+     22.0,
+     "market"
+    ],
+    [
+     "2026-06-13",
+     "Succulent Trio",
+     8,
+     15.0,
+     "market"
+    ],
+    [
+     "2026-06-14",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-06-14",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-06-14",
+     "ZZ Plant",
+     1,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-06-14",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-06-14",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-06-14",
+     "Pothos",
+     2,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-06-14",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-06-14",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-06-14",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-06-15",
+     "Peace Lily",
+     1,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-06-15",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-06-16",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-06-16",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-06-16",
+     "Succulent Trio",
+     2,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-06-16",
+     "Ceramic Pot 6in",
+     -1,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-06-16",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-06-16",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-06-16",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-06-16",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-06-16",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-06-16",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-06-16",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-06-17",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-06-17",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-06-17",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-06-17",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-06-17",
+     "Succulent Trio",
+     4,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-06-17",
+     "Peace Lily",
+     1,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-06-17",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-06-18",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-06-18",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-06-18",
+     "Snake Plant",
+     4,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-06-18",
+     "ZZ Plant",
+     3,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-06-18",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-06-18",
+     "ZZ Plant",
+     1,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-06-18",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-06-18",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-06-19",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-06-19",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-06-19",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-06-19",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-06-19",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-06-19",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-06-19",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-06-20",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-06-20",
+     "Snake Plant",
+     4,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-06-20",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-06-20",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-06-20",
+     "Succulent Trio",
+     4,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-06-20",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-06-20",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-06-20",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-06-20",
+     "ZZ Plant",
+     1,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-06-20",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-06-20",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-06-20",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-06-20",
+     "Monstera Deliciosa",
+     10,
+     38.0,
+     "market"
+    ],
+    [
+     "2026-06-20",
+     "Fiddle Leaf Fig",
+     5,
+     45.0,
+     "market"
+    ],
+    [
+     "2026-06-20",
+     "Snake Plant",
+     7,
+     24.0,
+     "market"
+    ],
+    [
+     "2026-06-20",
+     "Peace Lily",
+     6,
+     22.0,
+     "market"
+    ],
+    [
+     "2026-06-20",
+     "Ceramic Pot 6in",
+     11,
+     12.0,
+     "market"
+    ],
+    [
+     "2026-06-21",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-06-21",
+     "Pothos",
+     3,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-06-21",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-06-21",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-06-21",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-06-21",
+     "Pothos",
+     2,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-06-21",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-06-21",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-06-21",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-06-22",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-06-22",
+     "Snake Plant",
+     1,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-06-22",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-06-22",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-06-23",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-06-23",
+     "Pothos",
+     3,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-06-23",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-06-23",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-06-23",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-06-23",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-06-23",
+     "Peace Lily",
+     1,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-06-23",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-06-23",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-06-24",
+     "Monstera Deliciosa",
+     1,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-06-24",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-06-24",
+     "Succulent Trio",
+     4,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-06-24",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-06-24",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-06-24",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-06-24",
+     "ZZ Plant",
+     1,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-06-24",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-06-25",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-06-25",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-06-25",
+     "Peace Lily",
+     3,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-06-25",
+     "Succulent Trio",
+     4,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-06-25",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-06-25",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-06-25",
+     "ZZ Plant",
+     1,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-06-25",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-06-25",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-06-26",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-06-26",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-06-26",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-06-26",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-06-26",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-06-26",
+     "Succulent Trio",
+     3,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-06-26",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-06-26",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-06-26",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-06-26",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-06-26",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-06-27",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-06-27",
+     "Fiddle Leaf Fig",
+     -1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-06-27",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-06-27",
+     "Pothos",
+     3,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-06-27",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-06-27",
+     "ZZ Plant",
+     1,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-06-27",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-06-27",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-06-27",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-06-27",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-06-27",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-06-27",
+     "Monstera Deliciosa",
+     9,
+     38.0,
+     "market"
+    ],
+    [
+     "2026-06-27",
+     "ZZ Plant",
+     6,
+     29.0,
+     "market"
+    ],
+    [
+     "2026-06-27",
+     "Peace Lily",
+     9,
+     22.0,
+     "market"
+    ],
+    [
+     "2026-06-27",
+     "Succulent Trio",
+     13,
+     15.0,
+     "market"
+    ],
+    [
+     "2026-06-28",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-06-28",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-06-28",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-06-28",
+     "Peace Lily",
+     3,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-06-28",
+     "Succulent Trio",
+     4,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-06-28",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-06-28",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-06-28",
+     "Snake Plant",
+     1,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-06-28",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-06-29",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-06-29",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-06-29",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-06-29",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-06-29",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-06-29",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-06-29",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-06-30",
+     "Pothos",
+     5,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-06-30",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-06-30",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-06-30",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-06-30",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-06-30",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-06-30",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-06-30",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-07-01",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-07-01",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-07-01",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-07-01",
+     "Succulent Trio",
+     3,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-07-01",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-07-01",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-07-01",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-07-01",
+     "Peace Lily",
+     2,
+     null,
+     "web"
+    ],
+    [
+     "2026-07-01",
+     "Succulent Trio",
+     4,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-07-01",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-07-02",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-07-02",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-07-02",
+     "Peace Lily",
+     3,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-07-02",
+     "Succulent Trio",
+     3,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-07-02",
+     "Pothos",
+     4,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-07-02",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-07-02",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-07-02",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-07-02",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-07-03",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-07-03",
+     "Succulent Trio",
+     3,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-07-03",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-07-03",
+     "Monstera Deliciosa",
+     1,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-07-03",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-07-03",
+     "ZZ Plant",
+     1,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-07-03",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-07-03",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-07-04",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-07-04",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-07-04",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-07-04",
+     "Peace Lily",
+     3,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-07-04",
+     "Succulent Trio",
+     4,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-07-04",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-07-04",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-07-04",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-07-04",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-07-04",
+     "Peace Lily",
+     1,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-07-04",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-07-04",
+     "Monstera Deliciosa",
+     4,
+     38.0,
+     "market"
+    ],
+    [
+     "2026-07-04",
+     "Pothos",
+     10,
+     18.0,
+     "market"
+    ],
+    [
+     "2026-07-04",
+     "Snake Plant",
+     11,
+     24.0,
+     "market"
+    ],
+    [
+     null,
+     "ZZ Plant",
+     6,
+     29.0,
+     "market"
+    ],
+    [
+     "2026-07-04",
+     "Succulent Trio",
+     6,
+     15.0,
+     "market"
+    ],
+    [
+     "2026-07-05",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-07-05",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-07-05",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-07-05",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-07-05",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-07-05",
+     "Succulent Trio",
+     3,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-07-05",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-07-05",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-07-05",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-07-05",
+     "Peace Lily",
+     1,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-07-05",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-07-06",
+     "Pothos",
+     4,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-07-06",
+     "Peace Lily",
+     1,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-07-07",
+     "Monstera Deliciosa",
+     1,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-07-07",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-07-07",
+     "Peace Lily",
+     3,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-07-07",
+     "Succulent Trio",
+     4,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-07-07",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-07-07",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-07-07",
+     "Snake Plant",
+     1,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-07-07",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-07-07",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-07-08",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-07-08",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-07-08",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-07-08",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-07-08",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-07-08",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-07-08",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-07-08",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-07-08",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-07-09",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-07-09",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-07-09",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-07-09",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-07-09",
+     "Succulent Trio",
+     2,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-07-09",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-07-09",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-07-09",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-07-09",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-07-09",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-07-09",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-07-09",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-07-10",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-07-10",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-07-10",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-07-10",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-07-10",
+     "ZZ Plant",
+     2,
+     null,
+     "web"
+    ],
+    [
+     "2026-07-10",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-07-10",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-07-10",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-07-11",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-07-11",
+     "ZZ Plant",
+     1,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-07-11",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-07-11",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-07-11",
+     "Pothos",
+     2,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-07-11",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-07-11",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-07-11",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-07-11",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-07-11",
+     "Monstera Deliciosa",
+     9,
+     38.0,
+     "market"
+    ],
+    [
+     "2026-07-11",
+     "Fiddle Leaf Fig",
+     6,
+     45.0,
+     "market"
+    ],
+    [
+     "2026-07-11",
+     "Pothos",
+     14,
+     18.0,
+     "market"
+    ],
+    [
+     "2026-07-11",
+     "ZZ Plant",
+     5,
+     29.0,
+     "market"
+    ],
+    [
+     "2026-07-12",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-07-12",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-07-12",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-07-12",
+     "Succulent Trio",
+     2,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-07-12",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-07-12",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-07-12",
+     "Pothos",
+     4,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-07-12",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-07-12",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-07-12",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-07-13",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-07-13",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-07-13",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-07-13",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-07-14",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-07-14",
+     "Pothos",
+     3,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-07-14",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-07-14",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-07-14",
+     "Peace Lily",
+     3,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-07-14",
+     "Succulent Trio",
+     3,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-07-14",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-07-14",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-07-14",
+     "Pothos",
+     2,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-07-14",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-07-14",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-07-14",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-07-15",
+     "Monstera Deliciosa",
+     1,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-07-15",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-07-15",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-07-15",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-07-15",
+     "ZZ Plant",
+     -1,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-07-15",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-07-15",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-07-15",
+     "Succulent Trio",
+     4,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-07-15",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-07-15",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-07-15",
+     "ZZ Plant",
+     1,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-07-15",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-07-15",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-07-16",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-07-16",
+     "Pothos",
+     5,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-07-16",
+     "Snake Plant",
+     4,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-07-16",
+     "Succulent Trio",
+     3,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-07-16",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-07-16",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-07-16",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-07-16",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-07-16",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-07-16",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-07-16",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-07-16",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-07-17",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-07-17",
+     "Pothos",
+     3,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-07-17",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-07-17",
+     "Succulent Trio",
+     4,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-07-17",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-07-17",
+     "Pothos",
+     2,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-07-17",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-07-17",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-07-17",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-07-17",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-07-17",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-07-18",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-07-18",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-07-18",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-07-18",
+     "Succulent Trio",
+     2,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-07-18",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-07-18",
+     "Peace Lily",
+     1,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-07-18",
+     "Monstera Deliciosa",
+     7,
+     38.0,
+     "market"
+    ],
+    [
+     "2026-07-18",
+     "Fiddle Leaf Fig",
+     4,
+     45.0,
+     "market"
+    ],
+    [
+     "2026-07-18",
+     "Pothos",
+     10,
+     18.0,
+     "market"
+    ],
+    [
+     "2026-07-18",
+     "Peace Lily",
+     9,
+     22.0,
+     "market"
+    ],
+    [
+     "2026-07-18",
+     "Succulent Trio",
+     12,
+     15.0,
+     "market"
+    ],
+    [
+     "2026-07-18",
+     "Ceramic Pot 6in",
+     10,
+     12.0,
+     "market"
+    ],
+    [
+     "2026-07-19",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-07-19",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-07-19",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-07-19",
+     "Pothos",
+     4,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-07-19",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-07-19",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-07-20",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-07-20",
+     "Fiddle Leaf Fig",
+     1,
+     null,
+     "web"
+    ],
+    [
+     "2026-07-20",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-07-20",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-07-20",
+     "Peace Lily",
+     1,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-07-20",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-07-21",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-07-21",
+     "Pothos",
+     3,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-07-21",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-07-21",
+     "ZZ Plant",
+     1,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-07-21",
+     "Succulent Trio",
+     3,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-07-21",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-07-21",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-07-21",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-07-22",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-07-22",
+     "ZZ Plant",
+     3,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-07-22",
+     "Succulent Trio",
+     3,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-07-22",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-07-22",
+     "Pothos",
+     4,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-07-22",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-07-22",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-07-23",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-07-23",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-07-23",
+     "ZZ Plant",
+     3,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-07-23",
+     "Succulent Trio",
+     4,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-07-23",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-07-23",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-07-23",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-07-23",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-07-23",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-07-24",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-07-24",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-07-24",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-07-24",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-07-24",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-07-24",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-07-24",
+     "Pothos",
+     2,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-07-24",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-07-24",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-07-24",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-07-24",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-07-25",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-07-25",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-07-25",
+     "Pothos",
+     3,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-07-25",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-07-25",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-07-25",
+     "Succulent Trio",
+     3,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-07-25",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-07-25",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-07-25",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-07-25",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-07-25",
+     "Monstera Deliciosa",
+     6,
+     38.0,
+     "market"
+    ],
+    [
+     "2026-07-25",
+     "Fiddle Leaf Fig",
+     5,
+     45.0,
+     "market"
+    ],
+    [
+     "2026-07-25",
+     "Snake Plant",
+     7,
+     24.0,
+     "market"
+    ],
+    [
+     "2026-07-25",
+     "ZZ Plant",
+     8,
+     29.0,
+     "market"
+    ],
+    [
+     "2026-07-25",
+     "Succulent Trio",
+     12,
+     15.0,
+     "market"
+    ],
+    [
+     "2026-07-25",
+     "Ceramic Pot 6in",
+     13,
+     12.0,
+     "market"
+    ],
+    [
+     "2026-07-26",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-07-26",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-07-26",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-07-26",
+     "ZZ Plant",
+     3,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-07-26",
+     "Succulent Trio",
+     3,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-07-26",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-07-26",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-07-26",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-07-26",
+     "ZZ Plant",
+     1,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-07-26",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-07-26",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-07-27",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-07-28",
+     "Monstera Deliciosa",
+     1,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-07-28",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-07-28",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-07-28",
+     "Succulent Trio",
+     4,
+     null,
+     "shop"
+    ],
+    [
+     "2026-07-28",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-07-28",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-07-28",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-07-28",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-07-28",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-07-29",
+     "Monstera Deliciosa",
+     1,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-07-29",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-07-29",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-07-29",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-07-29",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-07-29",
+     "Succulent Trio",
+     2,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-07-29",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-07-29",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-07-29",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-07-29",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-07-29",
+     "Peace Lily",
+     3,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-07-29",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-07-29",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-07-30",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-07-30",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-07-30",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-07-30",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-07-30",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-07-30",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-07-30",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-07-31",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-07-31",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-07-31",
+     "Snake Plant",
+     4,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-07-31",
+     "Peace Lily",
+     3,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-07-31",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-07-31",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-07-31",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-07-31",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-07-31",
+     "Peace Lily",
+     1,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-07-31",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-08-01",
+     "Pothos",
+     3,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-08-01",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-08-01",
+     "ZZ Plant",
+     3,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-08-01",
+     "Peace Lily",
+     3,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-08-01",
+     "Succulent Trio",
+     3,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-08-01",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-08-01",
+     "Snake Plant",
+     4,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-08-01",
+     "Succulent Trio",
+     4,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-08-01",
+     "Pothos",
+     6,
+     18.0,
+     "market"
+    ],
+    [
+     "2026-08-01",
+     "ZZ Plant",
+     3,
+     29.0,
+     "market"
+    ],
+    [
+     "2026-08-01",
+     "Peace Lily",
+     3,
+     22.0,
+     "market"
+    ],
+    [
+     "2026-08-01",
+     "Succulent Trio",
+     7,
+     15.0,
+     "market"
+    ],
+    [
+     "2026-08-02",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-08-02",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-08-02",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-08-02",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-08-02",
+     "ZZ Plant",
+     1,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-08-02",
+     "Ceramic Pot 6in",
+     5,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-08-03",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-08-03",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-08-03",
+     "Peace Lily",
+     4,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-08-04",
+     "ZZ Plant",
+     1,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-08-04",
+     "Succulent Trio",
+     2,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-08-04",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-08-04",
+     "Peace Lily",
+     4,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-08-04",
+     "Succulent Trio",
+     4,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-08-04",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-08-05",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-08-05",
+     "Snake Plant",
+     4,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-08-05",
+     "Succulent Trio",
+     4,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-08-05",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-08-05",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-08-05",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-08-05",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-08-05",
+     "ZZ Plant",
+     3,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-08-05",
+     "Succulent Trio",
+     4,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-08-05",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-08-06",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-08-06",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-08-06",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-08-06",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-08-06",
+     "Peace Lily",
+     3,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-08-06",
+     "Succulent Trio",
+     4,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-08-06",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-08-06",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-08-06",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-08-07",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-08-07",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-08-07",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-08-07",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-08-07",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-08-07",
+     "Succulent Trio",
+     3,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-08-07",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-08-07",
+     "Fiddle Leaf Fig",
+     2,
+     null,
+     "web"
+    ],
+    [
+     "2026-08-07",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-08-08",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-08-08",
+     "Pothos",
+     3,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-08-08",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-08-08",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-08-08",
+     "Succulent Trio",
+     2,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-08-08",
+     "Ceramic Pot 6in",
+     -1,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-08-08",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-08-08",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-08-08",
+     "Pothos",
+     5,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-08-08",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-08-08",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-08-08",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-08-08",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-08-08",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "market"
+    ],
+    [
+     "2026-08-08",
+     "Pothos",
+     7,
+     18.0,
+     "market"
+    ],
+    [
+     "2026-08-08",
+     "Snake Plant",
+     5,
+     24.0,
+     "market"
+    ],
+    [
+     "2026-08-08",
+     "Ceramic Pot 6in",
+     5,
+     12.0,
+     "market"
+    ],
+    [
+     "2026-08-09",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-08-09",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-08-09",
+     "Pothos",
+     3,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-08-09",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-08-09",
+     "Peace Lily",
+     3,
+     null,
+     "shop"
+    ],
+    [
+     "2026-08-09",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-08-09",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-08-09",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-08-10",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-08-10",
+     "Snake Plant",
+     4,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-08-10",
+     "ZZ Plant",
+     3,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-08-10",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-08-11",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-08-11",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-08-11",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-08-11",
+     "Ceramic Pot 6in",
+     -1,
+     12.0,
+     null
+    ],
+    [
+     "2026-08-11",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-08-11",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-08-11",
+     "Pothos",
+     4,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-08-11",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-08-11",
+     "ZZ Plant",
+     3,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-08-11",
+     "Peace Lily",
+     3,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-08-11",
+     "Succulent Trio",
+     4,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-08-12",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-08-12",
+     "ZZ Plant",
+     1,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-08-12",
+     "Peace Lily",
+     3,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-08-12",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-08-12",
+     "Pothos",
+     4,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-08-12",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-08-13",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-08-13",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-08-13",
+     "ZZ Plant",
+     1,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-08-13",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-08-13",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-08-13",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-08-13",
+     "ZZ Plant",
+     1,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-08-14",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-08-14",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-08-14",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-08-14",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-08-14",
+     "Succulent Trio",
+     4,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-08-15",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-08-15",
+     "Peace Lily",
+     3,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-08-15",
+     "Succulent Trio",
+     3,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-08-15",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-08-15",
+     "Pothos",
+     5,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-08-15",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-08-15",
+     "Succulent Trio",
+     4,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-08-15",
+     "Pothos",
+     4,
+     18.0,
+     "market"
+    ],
+    [
+     "2026-08-15",
+     "Snake Plant",
+     6,
+     24.0,
+     "market"
+    ],
+    [
+     "2026-08-15",
+     "ZZ Plant",
+     2,
+     29.0,
+     "market"
+    ],
+    [
+     "2026-08-15",
+     "Peace Lily",
+     4,
+     22.0,
+     "market"
+    ],
+    [
+     "2026-08-15",
+     "Ceramic Pot 6in",
+     6,
+     12.0,
+     "market"
+    ],
+    [
+     "2026-08-16",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-08-16",
+     "Snake Plant",
+     4,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-08-16",
+     "Peace Lily",
+     3,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-08-16",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-08-17",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-08-17",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-08-17",
+     "Peace Lily",
+     3,
+     22.0,
+     null
+    ],
+    [
+     "2026-08-17",
+     "Succulent Trio",
+     4,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-08-17",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-08-18",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-08-18",
+     "ZZ Plant",
+     3,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-08-18",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-08-18",
+     "Succulent Trio",
+     3,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-08-18",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-08-18",
+     "Pothos",
+     4,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-08-18",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-08-18",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-08-18",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-08-19",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-08-19",
+     "Pothos",
+     2,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-08-19",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-08-19",
+     "ZZ Plant",
+     3,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-08-19",
+     "Pothos",
+     5,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-08-19",
+     "Ceramic Pot 6in",
+     5,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-08-20",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-08-20",
+     "Peace Lily",
+     3,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-08-20",
+     "Succulent Trio",
+     2,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-08-20",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-08-20",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-08-20",
+     "ZZ Plant",
+     1,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-08-20",
+     "Peace Lily",
+     3,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-08-20",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-08-20",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-08-21",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-08-21",
+     "Peace Lily",
+     2,
+     null,
+     "shop"
+    ],
+    [
+     "2026-08-21",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-08-21",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-08-21",
+     "Pothos",
+     5,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-08-21",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-08-21",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-08-21",
+     "Succulent Trio",
+     4,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-08-22",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-08-22",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-08-22",
+     "Succulent Trio",
+     4,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-08-22",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-08-22",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-08-22",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-08-22",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-08-22",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-08-22",
+     "Snake Plant",
+     5,
+     24.0,
+     "market"
+    ],
+    [
+     "2026-08-22",
+     "Peace Lily",
+     3,
+     22.0,
+     "market"
+    ],
+    [
+     "2026-08-22",
+     "Ceramic Pot 6in",
+     5,
+     12.0,
+     "market"
+    ],
+    [
+     "2026-08-23",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-08-23",
+     "Peace Lily",
+     3,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-08-23",
+     "Succulent Trio",
+     2,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-08-23",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-08-23",
+     "Pothos",
+     2,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-08-23",
+     "ZZ Plant",
+     3,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-08-23",
+     "Peace Lily",
+     3,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-08-23",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-08-23",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-08-24",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-08-24",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-08-24",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-08-24",
+     "Peace Lily",
+     3,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-08-25",
+     "Pothos",
+     5,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-08-25",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-08-25",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-08-25",
+     "Peace Lily",
+     3,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-08-25",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-08-25",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-08-25",
+     "Snake Plant",
+     4,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-08-25",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-08-25",
+     "Peace Lily",
+     3,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-08-25",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-08-26",
+     "Pothos",
+     5,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-08-26",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-08-26",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-08-26",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-08-26",
+     "Succulent Trio",
+     4,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-08-26",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-08-26",
+     "Pothos",
+     4,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-08-26",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-08-27",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-08-27",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-08-27",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-08-27",
+     "Succulent Trio",
+     3,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-08-27",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-08-27",
+     "Peace Lily",
+     3,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-08-27",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-08-28",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-08-28",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-08-28",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-08-28",
+     "Succulent Trio",
+     2,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-08-28",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-08-28",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-08-28",
+     "Pothos",
+     4,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-08-28",
+     "Snake Plant",
+     4,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-08-28",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-08-28",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-08-28",
+     "Succulent Trio",
+     4,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-08-28",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-08-29",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-08-29",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-08-29",
+     "Peace Lily",
+     3,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-08-29",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-08-29",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-08-29",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-08-29",
+     "Peace Lily",
+     3,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-08-29",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-08-29",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "market"
+    ],
+    [
+     "2026-08-29",
+     "Snake Plant",
+     5,
+     24.0,
+     "market"
+    ],
+    [
+     "2026-08-29",
+     "ZZ Plant",
+     4,
+     29.0,
+     "market"
+    ],
+    [
+     "2026-08-29",
+     "Succulent Trio",
+     6,
+     15.0,
+     "market"
+    ],
+    [
+     "2026-08-29",
+     "Ceramic Pot 6in",
+     6,
+     12.0,
+     "market"
+    ],
+    [
+     "2026-08-30",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-08-30",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-08-30",
+     "Peace Lily",
+     3,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-08-30",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-08-30",
+     "Pothos",
+     4,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-08-30",
+     "ZZ Plant",
+     3,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-08-30",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-08-31",
+     "Peace Lily",
+     3,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-08-31",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-09-01",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-09-01",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-09-01",
+     "Pothos",
+     5,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-09-01",
+     "Peace Lily",
+     3,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-09-01",
+     "Succulent Trio",
+     3,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-09-01",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-09-01",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-09-01",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-09-01",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-09-01",
+     "Peace Lily",
+     3,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-09-01",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-09-02",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-09-02",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-09-02",
+     "Snake Plant",
+     4,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-09-02",
+     "Succulent Trio",
+     2,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-09-02",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-09-02",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-09-02",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-09-02",
+     "Peace Lily",
+     3,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-09-03",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-09-03",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-09-03",
+     "Snake Plant",
+     4,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-09-03",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-09-03",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-09-03",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-09-03",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-09-03",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     null,
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-09-03",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-09-03",
+     "ZZ Plant",
+     3,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-09-03",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-09-03",
+     "Ceramic Pot 6in",
+     5,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-09-04",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-09-04",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-09-04",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-09-04",
+     "Succulent Trio",
+     2,
+     null,
+     "shop"
+    ],
+    [
+     "2026-09-04",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-09-04",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-09-04",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-09-04",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-09-04",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-09-04",
+     "Succulent Trio",
+     4,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-09-04",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-09-05",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-09-05",
+     "Pothos",
+     5,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-09-05",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-09-05",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-09-05",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-09-05",
+     "ZZ Plant",
+     3,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-09-05",
+     "Peace Lily",
+     3,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-09-05",
+     "Fiddle Leaf Fig",
+     3,
+     45.0,
+     "market"
+    ],
+    [
+     "2026-09-05",
+     "Snake Plant",
+     3,
+     24.0,
+     "market"
+    ],
+    [
+     "2026-09-05",
+     "Succulent Trio",
+     3,
+     15.0,
+     "market"
+    ],
+    [
+     "2026-09-05",
+     "Ceramic Pot 6in",
+     6,
+     12.0,
+     "market"
+    ],
+    [
+     "2026-09-06",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-09-06",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-09-06",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-09-06",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-09-06",
+     "Pothos",
+     4,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-09-06",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-09-06",
+     "Peace Lily",
+     3,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-09-06",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-09-06",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-09-07",
+     "Pothos",
+     4,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-09-07",
+     "ZZ Plant",
+     3,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-09-07",
+     "Peace Lily",
+     3,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-09-07",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-09-08",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-09-08",
+     "Pothos",
+     5,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-09-08",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-09-08",
+     "Peace Lily",
+     -1,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-09-08",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-09-08",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-09-08",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-09-09",
+     "Pothos",
+     3,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-09-09",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-09-09",
+     "Peace Lily",
+     3,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-09-09",
+     "Succulent Trio",
+     2,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-09-09",
+     "Fiddle Leaf Fig",
+     3,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-09-09",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-09-09",
+     "Succulent Trio",
+     4,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-09-09",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-09-10",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-09-10",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-09-10",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-09-10",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-09-10",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-09-10",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-09-10",
+     "Pothos",
+     5,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-09-10",
+     "Snake Plant",
+     4,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-09-10",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-09-10",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-09-11",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-09-11",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-09-11",
+     "Snake Plant",
+     4,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-09-11",
+     "Peace Lily",
+     3,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-09-11",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-09-11",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-09-11",
+     "ZZ Plant",
+     3,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-09-11",
+     "Succulent Trio",
+     4,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-09-12",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-09-12",
+     "ZZ Plant",
+     1,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-09-12",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-09-12",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-09-12",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-09-12",
+     "Pothos",
+     4,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-09-12",
+     "Peace Lily",
+     4,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-09-12",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-09-12",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-09-12",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "market"
+    ],
+    [
+     "2026-09-12",
+     "Pothos",
+     4,
+     18.0,
+     "market"
+    ],
+    [
+     "2026-09-12",
+     "ZZ Plant",
+     2,
+     29.0,
+     "market"
+    ],
+    [
+     "2026-09-13",
+     "Pothos",
+     3,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-09-13",
+     "Peace Lily",
+     3,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-09-13",
+     "Succulent Trio",
+     2,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-09-13",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-09-13",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-09-13",
+     "Pothos",
+     5,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-09-13",
+     "ZZ Plant",
+     3,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-09-13",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-09-13",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-09-13",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-09-14",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-09-14",
+     "Fiddle Leaf Fig",
+     3,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-09-14",
+     "Pothos",
+     2,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-09-14",
+     "ZZ Plant",
+     3,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-09-14",
+     "Succulent Trio",
+     3,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-09-14",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-09-15",
+     "ZZ Plant",
+     1,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-09-15",
+     "Ceramic Pot 6in",
+     4,
+     null,
+     "shop"
+    ],
+    [
+     "2026-09-15",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-09-15",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-09-15",
+     "Pothos",
+     6,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-09-15",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-09-15",
+     "ZZ Plant",
+     1,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-09-15",
+     "Peace Lily",
+     3,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-09-15",
+     "Succulent Trio",
+     4,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-09-15",
+     "Ceramic Pot 6in",
+     5,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-09-16",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-09-16",
+     "Succulent Trio",
+     4,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-09-16",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-09-16",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-09-16",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-09-16",
+     "ZZ Plant",
+     1,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-09-17",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-09-17",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-09-17",
+     "Pothos",
+     5,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-09-17",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-09-17",
+     "ZZ Plant",
+     1,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-09-17",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-09-17",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-09-17",
+     "Peace Lily",
+     4,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-09-17",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-09-17",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-09-18",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-09-18",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-09-18",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-09-18",
+     "ZZ Plant",
+     3,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-09-18",
+     "Succulent Trio",
+     4,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-09-18",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-09-18",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-09-18",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-09-18",
+     "ZZ Plant",
+     3,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-09-18",
+     "Succulent Trio",
+     5,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-09-18",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-09-19",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-09-19",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-09-19",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-09-19",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-09-19",
+     "Pothos",
+     4,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-09-19",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-09-19",
+     "Peace Lily",
+     4,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-09-19",
+     "Ceramic Pot 6in",
+     5,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-09-19",
+     "Monstera Deliciosa",
+     4,
+     38.0,
+     "market"
+    ],
+    [
+     "2026-09-19",
+     "Snake Plant",
+     5,
+     24.0,
+     "market"
+    ],
+    [
+     "2026-09-19",
+     "ZZ Plant",
+     4,
+     29.0,
+     "market"
+    ],
+    [
+     "2026-09-20",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-09-20",
+     "Pothos",
+     4,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-09-20",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-09-20",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-09-20",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-09-20",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-09-20",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-09-21",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-09-21",
+     "Pothos",
+     4,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-09-21",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-09-21",
+     "Peace Lily",
+     3,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-09-21",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-09-22",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-09-22",
+     "Pothos",
+     3,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-09-22",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-09-22",
+     "ZZ Plant",
+     1,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-09-22",
+     "Succulent Trio",
+     2,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-09-22",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-09-22",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-09-22",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-09-22",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-09-22",
+     "Snake Plant",
+     4,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-09-22",
+     "Peace Lily",
+     3,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-09-22",
+     "Succulent Trio",
+     5,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-09-23",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-09-23",
+     "Pothos",
+     5,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-09-23",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-09-23",
+     "Succulent Trio",
+     4,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-09-23",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-09-23",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-09-23",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-09-23",
+     "Snake Plant",
+     3,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-09-23",
+     "Peace Lily",
+     3,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-09-23",
+     "Succulent Trio",
+     4,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-09-24",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-09-24",
+     "Pothos",
+     3,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-09-24",
+     "Peace Lily",
+     3,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-09-24",
+     "Succulent Trio",
+     2,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-09-24",
+     "Pothos",
+     5,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-09-24",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-09-24",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-09-24",
+     "Peace Lily",
+     2,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-09-24",
+     "Succulent Trio",
+     2,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-09-25",
+     "Pothos",
+     3,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-09-25",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-09-25",
+     "Succulent Trio",
+     -1,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-09-25",
+     "Succulent Trio",
+     4,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-09-25",
+     "ZZ Plant",
+     3,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-09-25",
+     "Peace Lily",
+     3,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-09-25",
+     "Succulent Trio",
+     5,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-09-25",
+     "Ceramic Pot 6in",
+     5,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-09-26",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-09-26",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-09-26",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-09-26",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-09-26",
+     "Succulent Trio",
+     3,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-09-26",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-09-26",
+     "Monstera Deliciosa",
+     3,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-09-26",
+     "Pothos",
+     3,
+     18.0,
+     null
+    ],
+    [
+     "2026-09-26",
+     "Snake Plant",
+     2,
+     24.0,
+     "web"
+    ],
+    [
+     "2026-09-26",
+     "ZZ Plant",
+     3,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-09-26",
+     "Ceramic Pot 6in",
+     3,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-09-26",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "market"
+    ],
+    [
+     "2026-09-26",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "market"
+    ],
+    [
+     "2026-09-26",
+     "Pothos",
+     5,
+     18.0,
+     "market"
+    ],
+    [
+     "2026-09-26",
+     "Peace Lily",
+     4,
+     22.0,
+     "market"
+    ],
+    [
+     "2026-09-26",
+     "Ceramic Pot 6in",
+     5,
+     12.0,
+     "market"
+    ],
+    [
+     "2026-09-27",
+     "ZZ Plant",
+     2,
+     29.0,
+     "shop"
+    ],
+    [
+     "2026-09-27",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-09-27",
+     "Succulent Trio",
+     3,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-09-27",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-09-27",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-09-27",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-09-27",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-09-27",
+     "Peace Lily",
+     3,
+     22.0,
+     "web"
+    ],
+    [
+     "2026-09-27",
+     "Ceramic Pot 6in",
+     5,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-09-28",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-09-28",
+     "Fiddle Leaf Fig",
+     1,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-09-28",
+     "Pothos",
+     5,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-09-28",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-09-28",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "web"
+    ],
+    [
+     "2026-09-29",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "shop"
+    ],
+    [
+     "2026-09-29",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "shop"
+    ],
+    [
+     "2026-09-29",
+     "Pothos",
+     3,
+     18.0,
+     "shop"
+    ],
+    [
+     "2026-09-29",
+     "Snake Plant",
+     3,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-09-29",
+     "Succulent Trio",
+     2,
+     15.0,
+     "shop"
+    ],
+    [
+     "2026-09-29",
+     "Ceramic Pot 6in",
+     2,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-09-29",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     "web"
+    ],
+    [
+     "2026-09-29",
+     "Pothos",
+     3,
+     18.0,
+     "web"
+    ],
+    [
+     "2026-09-29",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-09-29",
+     "Succulent Trio",
+     4,
+     15.0,
+     "web"
+    ],
+    [
+     "2026-09-30",
+     "Monstera Deliciosa",
+     2,
+     38.0,
+     null
+    ],
+    [
+     "2026-09-30",
+     "Snake Plant",
+     2,
+     24.0,
+     "shop"
+    ],
+    [
+     "2026-09-30",
+     "Peace Lily",
+     2,
+     22.0,
+     "shop"
+    ],
+    [
+     "2026-09-30",
+     "Ceramic Pot 6in",
+     4,
+     12.0,
+     "shop"
+    ],
+    [
+     "2026-09-30",
+     "Fiddle Leaf Fig",
+     2,
+     45.0,
+     "web"
+    ],
+    [
+     "2026-09-30",
+     "ZZ Plant",
+     2,
+     29.0,
+     "web"
+    ],
+    [
+     "2026-09-30",
+     "Peace Lily",
+     3,
+     22.0,
+     "web"
+    ]
+   ]
+  },
+  "Catalog": {
+   "columns": [
+    "Item",
+    "Category",
+    "Unit Cost"
+   ],
+   "date_column": null,
+   "rows": [
+    [
+     "Monstera Deliciosa",
+     "Plant",
+     17.5
+    ],
+    [
+     "Fiddle Leaf Fig",
+     "Plant",
+     21.0
+    ],
+    [
+     "Pothos",
+     "Plant",
+     6.5
+    ],
+    [
+     "Snake Plant",
+     "Plant",
+     9.5
+    ],
+    [
+     "ZZ Plant",
+     "Plant",
+     12.0
+    ],
+    [
+     "Peace Lily",
+     "Plant",
+     8.75
+    ],
+    [
+     "Ceramic Pot 6in",
+     "Pot",
+     4.2
+    ],
+    [
+     "Calathea",
+     "Plant",
+     11.0
+    ]
+   ]
+  }
+ },
+ "revenue_by_month_and_channel": {
+  "2026-06": {
+   "(missing)": 29.0,
+   "market": 3203.0,
+   "shop": 6685.0,
+   "web": 6307.0
+  },
+  "2026-07": {
+   "market": 4008.0,
+   "shop": 7745.0,
+   "web": 6911.0
+  },
+  "2026-08": {
+   "(missing)": 54.0,
+   "market": 1930.0,
+   "shop": 6081.0,
+   "web": 7092.0
+  },
+  "2026-09": {
+   "(missing)": 130.0,
+   "market": 1336.0,
+   "shop": 6653.0,
+   "web": 9295.0
+  }
+ }
+}

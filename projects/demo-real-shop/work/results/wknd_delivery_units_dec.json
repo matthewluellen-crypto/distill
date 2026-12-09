@@ -1,0 +1,9 @@
+{
+  "source": "input/shop-messy.xlsx#Sales",
+  "recipe": "filter(day_type, =, weekend) | filter(channel, =, delivery) | filter(date, >=, 2026-12-01) | filter(date, <=, 2026-12-31) | sum(units)",
+  "rows_scanned": 1480,
+  "rows_matched": 45,
+  "result": {
+    "value": 135
+  }
+}

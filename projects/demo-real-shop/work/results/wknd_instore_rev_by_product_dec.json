@@ -1,0 +1,43 @@
+{
+  "source": "input/shop-messy.xlsx#Sales",
+  "recipe": "filter(day_type, =, weekend) | filter(channel, =, in-store) | filter(date, >=, 2026-12-01) | filter(date, <=, 2026-12-31) | compute(revenue, units, *, price) | group_by(product, sum, revenue) | sort(revenue, asc)",
+  "rows_scanned": 1480,
+  "rows_matched": 37,
+  "groups_total": 7,
+  "result": {
+    "columns": [
+      "product",
+      "revenue"
+    ],
+    "rows": [
+      {
+        "product": "Cold Brew",
+        "revenue": 102.0
+      },
+      {
+        "product": "Blueberry Muffin",
+        "revenue": 117.0
+      },
+      {
+        "product": "Drip Coffee",
+        "revenue": 141.0
+      },
+      {
+        "product": "Hot Chocolate",
+        "revenue": 148.0
+      },
+      {
+        "product": "Croissant",
+        "revenue": 178.5
+      },
+      {
+        "product": "Cappuccino",
+        "revenue": 373.5
+      },
+      {
+        "product": "Latte",
+        "revenue": 560.5
+      }
+    ]
+  }
+}

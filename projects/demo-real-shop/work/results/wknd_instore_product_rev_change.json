@@ -1,0 +1,61 @@
+{
+  "source": "hub: wknd_instore_rev_by_product_dec minus wknd_instore_rev_by_product_nov",
+  "recipe": "change: wknd_instore_rev_by_product_dec - wknd_instore_rev_by_product_nov",
+  "from": [
+    "work/results/wknd_instore_rev_by_product_dec.json",
+    "work/results/wknd_instore_rev_by_product_nov.json"
+  ],
+  "result": {
+    "columns": [
+      "product",
+      "wknd_instore_rev_by_product_nov",
+      "wknd_instore_rev_by_product_dec",
+      "change"
+    ],
+    "rows": [
+      {
+        "product": "Drip Coffee",
+        "wknd_instore_rev_by_product_nov": 447.0,
+        "wknd_instore_rev_by_product_dec": 141.0,
+        "change": -306.0
+      },
+      {
+        "product": "Cold Brew",
+        "wknd_instore_rev_by_product_nov": 395.25,
+        "wknd_instore_rev_by_product_dec": 102.0,
+        "change": -293.25
+      },
+      {
+        "product": "Latte",
+        "wknd_instore_rev_by_product_nov": 831.25,
+        "wknd_instore_rev_by_product_dec": 560.5,
+        "change": -270.75
+      },
+      {
+        "product": "Cappuccino",
+        "wknd_instore_rev_by_product_nov": 405.0,
+        "wknd_instore_rev_by_product_dec": 373.5,
+        "change": -31.5
+      },
+      {
+        "product": "Croissant",
+        "wknd_instore_rev_by_product_nov": 210.0,
+        "wknd_instore_rev_by_product_dec": 178.5,
+        "change": -31.5
+      },
+      {
+        "product": "Blueberry Muffin",
+        "wknd_instore_rev_by_product_nov": 120.25,
+        "wknd_instore_rev_by_product_dec": 117.0,
+        "change": -3.25
+      },
+      {
+        "product": "Hot Chocolate",
+        "wknd_instore_rev_by_product_nov": 112.0,
+        "wknd_instore_rev_by_product_dec": 148.0,
+        "change": 36.0
+      }
+    ],
+    "measure": "revenue"
+  }
+}

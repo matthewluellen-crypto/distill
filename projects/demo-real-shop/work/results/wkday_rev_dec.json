@@ -1,0 +1,12 @@
+{
+  "source": "input/shop-messy.xlsx#Sales",
+  "recipe": "filter(day_type, =, weekday) | filter(date, >=, 2026-12-01) | filter(date, <=, 2026-12-31) | compute(revenue, units, *, price) | sum(revenue)",
+  "rows_scanned": 1480,
+  "rows_matched": 360,
+  "result": {
+    "value": 9682.75
+  },
+  "notes": [
+    "3 matched rows had no value in 'revenue' and were left out."
+  ]
+}

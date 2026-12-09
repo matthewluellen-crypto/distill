@@ -1,0 +1,12 @@
+{
+  "project": "demo-real-shop",
+  "state": "done",
+  "step": "done",
+  "request": "Weekend sales dropped in December. What is driving it, and what should I do about it?",
+  "started": "2026-12-08 16:14:43",
+  "ended": "2026-12-08 16:27:27",
+  "verdict": "PASS",
+  "reason": "Verified: PASS, all 2 steps. Not delivered because the recipe list cannot compute them: Weekend revenue per weekend day - The hub's Not-computed list names this. The page leaves it to the owner and does not derive it.; Percentage change November to December - The hub's Not-computed list names this, and the page shows none.; Profit or margin per product - The hub's Not-computed list names this. It is listed under \"What the data cannot answer\".; Units-weighted average price - The hub's Not-computed list names this. The page uses the plain average and says so.; Why customers bought less - The hub's Not-computed list names this. It is listed under \"What the data cannot answer\".. The report is ready: ~/Desktop/distill/projects/demo-real-shop/report.md",
+  "report": "~/Desktop/distill/projects/demo-real-shop/report.md",
+  "last_checkin": "2026-12-08 16:27:27"
+}

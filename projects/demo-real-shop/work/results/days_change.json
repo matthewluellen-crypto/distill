@@ -1,0 +1,14 @@
+{
+  "source": "hub: days_dec minus days_nov",
+  "recipe": "change: days_dec - days_nov",
+  "from": [
+    "work/results/days_dec.json",
+    "work/results/days_nov.json"
+  ],
+  "result": {
+    "earlier": 30,
+    "later": 30,
+    "change": 0,
+    "measure": ""
+  }
+}

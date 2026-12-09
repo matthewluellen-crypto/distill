@@ -1,0 +1,54 @@
+{
+  "source": "input/shop-messy.xlsx#Sales",
+  "recipe": "filter(day_type, =, weekend) | filter(date, >=, 2026-11-01) | filter(date, <=, 2026-11-30) | compute(revenue, units, *, price) | group_by(date, sum, revenue) | sort(date, asc)",
+  "rows_scanned": 1480,
+  "rows_matched": 145,
+  "groups_total": 9,
+  "result": {
+    "columns": [
+      "date",
+      "revenue"
+    ],
+    "rows": [
+      {
+        "date": "2026-11-01",
+        "revenue": 777.5
+      },
+      {
+        "date": "2026-11-07",
+        "revenue": 525.0
+      },
+      {
+        "date": "2026-11-08",
+        "revenue": 711.5
+      },
+      {
+        "date": "2026-11-14",
+        "revenue": 535.5
+      },
+      {
+        "date": "2026-11-15",
+        "revenue": 647.25
+      },
+      {
+        "date": "2026-11-21",
+        "revenue": 798.5
+      },
+      {
+        "date": "2026-11-22",
+        "revenue": 605.5
+      },
+      {
+        "date": "2026-11-28",
+        "revenue": 676.75
+      },
+      {
+        "date": "2026-11-29",
+        "revenue": 555.25
+      }
+    ]
+  },
+  "notes": [
+    "2 matched rows had no value in 'revenue' and were left out of the sum."
+  ]
+}

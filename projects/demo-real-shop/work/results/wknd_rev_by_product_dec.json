@@ -1,0 +1,46 @@
+{
+  "source": "input/shop-messy.xlsx#Sales",
+  "recipe": "filter(day_type, =, weekend) | filter(date, >=, 2026-12-01) | filter(date, <=, 2026-12-31) | compute(revenue, units, *, price) | group_by(product, sum, revenue)",
+  "rows_scanned": 1480,
+  "rows_matched": 130,
+  "groups_total": 7,
+  "result": {
+    "columns": [
+      "product",
+      "revenue"
+    ],
+    "rows": [
+      {
+        "product": "Blueberry Muffin",
+        "revenue": 234.5
+      },
+      {
+        "product": "Cappuccino",
+        "revenue": 690.0
+      },
+      {
+        "product": "Cold Brew",
+        "revenue": 216.0
+      },
+      {
+        "product": "Croissant",
+        "revenue": 392.5
+      },
+      {
+        "product": "Drip Coffee",
+        "revenue": 408.5
+      },
+      {
+        "product": "Hot Chocolate",
+        "revenue": 357.5
+      },
+      {
+        "product": "Latte",
+        "revenue": 1230.75
+      }
+    ]
+  },
+  "notes": [
+    "3 matched rows had no value in 'revenue' and were left out of the sum."
+  ]
+}

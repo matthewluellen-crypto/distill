@@ -1,0 +1,137 @@
+{
+  "source": "hub: the Excel connector's cleaning, in plain Python, before any recipe ran",
+  "recipe": "cleaning (not a recipe)",
+  "result": {
+    "workbooks": [
+      {
+        "file": "input/shop-messy.xlsx",
+        "sheets": [
+          {
+            "sheet": "Sales",
+            "rows_in_file": 1488,
+            "duplicate_rows_removed": 8,
+            "duplicate_rows": [
+              {
+                "row": 22,
+                "copy_of_row": 18
+              },
+              {
+                "row": 134,
+                "copy_of_row": 132
+              },
+              {
+                "row": 216,
+                "copy_of_row": 212
+              },
+              {
+                "row": 229,
+                "copy_of_row": 225
+              },
+              {
+                "row": 273,
+                "copy_of_row": 271
+              },
+              {
+                "row": 305,
+                "copy_of_row": 304
+              },
+              {
+                "row": 411,
+                "copy_of_row": 409
+              },
+              {
+                "row": 945,
+                "copy_of_row": 944
+              }
+            ],
+            "rows_after_cleaning": 1480,
+            "date_columns": [
+              "date"
+            ],
+            "text_dates_parsed": 114,
+            "text_dates_unreadable": 0,
+            "derived_columns": [
+              "weekday",
+              "day_type"
+            ],
+            "merged_rows": {
+              "Capuccino": 29,
+              "latte": 24,
+              "Cold brew": 41,
+              "Caffe Latte": 24
+            },
+            "missing_values": {
+              "price": 14
+            },
+            "unreadable_dates": []
+          },
+          {
+            "sheet": "Costs",
+            "rows_in_file": 7,
+            "duplicate_rows_removed": 0,
+            "duplicate_rows": [],
+            "rows_after_cleaning": 7,
+            "date_columns": [],
+            "text_dates_parsed": 0,
+            "text_dates_unreadable": 0,
+            "derived_columns": [],
+            "merged_rows": {
+              "Blueberry muffin": 1
+            },
+            "missing_values": {},
+            "unreadable_dates": []
+          }
+        ],
+        "only_on_one_sheet": [
+          {
+            "column": "product",
+            "sheets": [
+              "Sales",
+              "Costs"
+            ],
+            "only_on": {
+              "Sales": [
+                "Hot Chocolate"
+              ],
+              "Costs": [
+                "Chai Latte"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "merges": [
+      {
+        "from": "latte",
+        "to": "Latte",
+        "because": "it differs from Latte only in capital letters",
+        "rows_renamed": 24
+      },
+      {
+        "from": "Caffe Latte",
+        "to": "Latte",
+        "because": "the owner confirmed Caffe Latte is the same drink as Latte (Chai Latte is a different drink)",
+        "rows_renamed": 24
+      },
+      {
+        "from": "Capuccino",
+        "to": "Cappuccino",
+        "because": "it is a one-letter typo of Cappuccino",
+        "rows_renamed": 29
+      },
+      {
+        "from": "Cold brew",
+        "to": "Cold Brew",
+        "because": "it differs from Cold Brew only in capital letters",
+        "rows_renamed": 41
+      },
+      {
+        "from": "Blueberry muffin",
+        "to": "Blueberry Muffin",
+        "because": "it differs from Blueberry Muffin only in capital letters (Costs sheet)",
+        "rows_renamed": 1
+      }
+    ]
+  }
+}

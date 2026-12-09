@@ -1,0 +1,31 @@
+{
+  "source": "hub: wknd_rev_by_weekday_dec minus wknd_rev_by_weekday_nov",
+  "recipe": "change: wknd_rev_by_weekday_dec - wknd_rev_by_weekday_nov",
+  "from": [
+    "work/results/wknd_rev_by_weekday_dec.json",
+    "work/results/wknd_rev_by_weekday_nov.json"
+  ],
+  "result": {
+    "columns": [
+      "weekday",
+      "wknd_rev_by_weekday_nov",
+      "wknd_rev_by_weekday_dec",
+      "change"
+    ],
+    "rows": [
+      {
+        "weekday": "Sunday",
+        "wknd_rev_by_weekday_nov": 3297.0,
+        "wknd_rev_by_weekday_dec": 1833.25,
+        "change": -1463.75
+      },
+      {
+        "weekday": "Saturday",
+        "wknd_rev_by_weekday_nov": 2535.75,
+        "wknd_rev_by_weekday_dec": 1696.5,
+        "change": -839.25
+      }
+    ],
+    "measure": "revenue"
+  }
+}

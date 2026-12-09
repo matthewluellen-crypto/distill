@@ -1,0 +1,14 @@
+{
+  "source": "hub: wknd_delivery_units_dec minus wknd_delivery_units_nov",
+  "recipe": "change: wknd_delivery_units_dec - wknd_delivery_units_nov",
+  "from": [
+    "work/results/wknd_delivery_units_dec.json",
+    "work/results/wknd_delivery_units_nov.json"
+  ],
+  "result": {
+    "earlier": 443,
+    "later": 135,
+    "change": -308,
+    "measure": "units"
+  }
+}

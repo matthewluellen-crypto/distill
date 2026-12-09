@@ -1,0 +1,46 @@
+{
+  "source": "input/shop-messy.xlsx#Sales",
+  "recipe": "filter(day_type, =, weekend) | filter(date, >=, 2026-11-01) | filter(date, <=, 2026-11-30) | group_by(product, average, price)",
+  "rows_scanned": 1480,
+  "rows_matched": 145,
+  "groups_total": 7,
+  "result": {
+    "columns": [
+      "product",
+      "price"
+    ],
+    "rows": [
+      {
+        "product": "Blueberry Muffin",
+        "price": 3.4404761904761907
+      },
+      {
+        "product": "Cappuccino",
+        "price": 4.7
+      },
+      {
+        "product": "Cold Brew",
+        "price": 4.407894736842105
+      },
+      {
+        "product": "Croissant",
+        "price": 3.675
+      },
+      {
+        "product": "Drip Coffee",
+        "price": 3.130434782608696
+      },
+      {
+        "product": "Hot Chocolate",
+        "price": 4.222222222222222
+      },
+      {
+        "product": "Latte",
+        "price": 4.909090909090909
+      }
+    ]
+  },
+  "notes": [
+    "2 matched rows had no value in 'price' and were left out of the average."
+  ]
+}

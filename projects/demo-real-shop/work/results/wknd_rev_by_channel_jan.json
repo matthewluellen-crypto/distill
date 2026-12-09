@@ -1,0 +1,30 @@
+{
+  "source": "input/shop-messy.xlsx#Sales",
+  "recipe": "filter(day_type, =, weekend) | filter(date, >=, 2027-01-01) | filter(date, <=, 2027-01-31) | compute(revenue, units, *, price) | group_by(channel, sum, revenue)",
+  "rows_scanned": 1480,
+  "rows_matched": 163,
+  "groups_total": 3,
+  "result": {
+    "columns": [
+      "channel",
+      "revenue"
+    ],
+    "rows": [
+      {
+        "channel": "delivery",
+        "revenue": 1497.5
+      },
+      {
+        "channel": "in-store",
+        "revenue": 2395.0
+      },
+      {
+        "channel": "takeaway",
+        "revenue": 1426.75
+      }
+    ]
+  },
+  "notes": [
+    "1 matched rows had no value in 'revenue' and were left out of the sum."
+  ]
+}

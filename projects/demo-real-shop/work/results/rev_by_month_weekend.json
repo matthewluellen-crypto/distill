@@ -1,0 +1,30 @@
+{
+  "source": "input/shop-messy.xlsx#Sales",
+  "recipe": "filter(day_type, =, weekend) | compute(revenue, units, *, price) | group_by(month(date), sum, revenue)",
+  "rows_scanned": 1480,
+  "rows_matched": 438,
+  "groups_total": 3,
+  "result": {
+    "columns": [
+      "month",
+      "revenue"
+    ],
+    "rows": [
+      {
+        "month": "2026-11",
+        "revenue": 5832.75
+      },
+      {
+        "month": "2026-12",
+        "revenue": 3529.75
+      },
+      {
+        "month": "2027-01",
+        "revenue": 5319.25
+      }
+    ]
+  },
+  "notes": [
+    "6 matched rows had no value in 'revenue' and were left out of the sum."
+  ]
+}

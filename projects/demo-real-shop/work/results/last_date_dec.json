@@ -1,0 +1,19 @@
+{
+  "source": "input/shop-messy.xlsx#Sales",
+  "recipe": "filter(date, >=, 2026-12-01) | filter(date, <=, 2026-12-31) | group_by(date, count, *) | sort(date, desc) | top(1)",
+  "rows_scanned": 1480,
+  "rows_matched": 490,
+  "groups_total": 30,
+  "result": {
+    "columns": [
+      "date",
+      "count"
+    ],
+    "rows": [
+      {
+        "date": "2026-12-31",
+        "count": 18
+      }
+    ]
+  }
+}

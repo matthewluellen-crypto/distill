@@ -1,0 +1,26 @@
+{
+  "source": "input/shop-messy.xlsx#Sales",
+  "recipe": "filter(day_type, =, weekend) | filter(date, >=, 2026-12-01) | filter(date, <=, 2026-12-31) | compute(revenue, units, *, price) | group_by(weekday, sum, revenue)",
+  "rows_scanned": 1480,
+  "rows_matched": 130,
+  "groups_total": 2,
+  "result": {
+    "columns": [
+      "weekday",
+      "revenue"
+    ],
+    "rows": [
+      {
+        "weekday": "Saturday",
+        "revenue": 1696.5
+      },
+      {
+        "weekday": "Sunday",
+        "revenue": 1833.25
+      }
+    ]
+  },
+  "notes": [
+    "3 matched rows had no value in 'revenue' and were left out of the sum."
+  ]
+}

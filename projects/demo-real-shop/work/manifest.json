@@ -1,0 +1,17 @@
+{
+  "files": {
+    "shop-messy.xlsx": {
+      "size": 263967,
+      "sha256": "444e05443e860c3ac6c70dc71150f71729693ffeadc9a79d2e5033a04685bbea",
+      "received": "2026-12-08 16:13:53",
+      "mtime_ns": 1796764415096397849
+    }
+  },
+  "last_run": {
+    "ask_sha256": "47c75aa4613b32eec473e409528d18fffb098bd353b0ff160194d0aa97de3f1c",
+    "inputs": {
+      "shop-messy.xlsx": "444e05443e860c3ac6c70dc71150f71729693ffeadc9a79d2e5033a04685bbea"
+    },
+    "started": "2026-12-08 16:14:43"
+  }
+}

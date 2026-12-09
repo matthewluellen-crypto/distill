@@ -1,0 +1,14 @@
+{
+  "source": "hub: wkday_rev_dec minus wkday_rev_nov",
+  "recipe": "change: wkday_rev_dec - wkday_rev_nov",
+  "from": [
+    "work/results/wkday_rev_dec.json",
+    "work/results/wkday_rev_nov.json"
+  ],
+  "result": {
+    "earlier": 9393.5,
+    "later": 9682.75,
+    "change": 289.25,
+    "measure": "revenue"
+  }
+}

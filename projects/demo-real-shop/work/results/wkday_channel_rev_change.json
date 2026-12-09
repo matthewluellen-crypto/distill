@@ -1,0 +1,37 @@
+{
+  "source": "hub: wkday_rev_by_channel_dec minus wkday_rev_by_channel_nov",
+  "recipe": "change: wkday_rev_by_channel_dec - wkday_rev_by_channel_nov",
+  "from": [
+    "work/results/wkday_rev_by_channel_dec.json",
+    "work/results/wkday_rev_by_channel_nov.json"
+  ],
+  "result": {
+    "columns": [
+      "channel",
+      "wkday_rev_by_channel_nov",
+      "wkday_rev_by_channel_dec",
+      "change"
+    ],
+    "rows": [
+      {
+        "channel": "takeaway",
+        "wkday_rev_by_channel_nov": 3064.25,
+        "wkday_rev_by_channel_dec": 3105.5,
+        "change": 41.25
+      },
+      {
+        "channel": "delivery",
+        "wkday_rev_by_channel_nov": 2283.5,
+        "wkday_rev_by_channel_dec": 2333.75,
+        "change": 50.25
+      },
+      {
+        "channel": "in-store",
+        "wkday_rev_by_channel_nov": 4045.75,
+        "wkday_rev_by_channel_dec": 4243.5,
+        "change": 197.75
+      }
+    ],
+    "measure": "revenue"
+  }
+}

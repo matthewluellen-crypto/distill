@@ -1,0 +1,25 @@
+# Conversation
+
+Every handoff between the models of this project, written by the hub as it happens. Each line: time | from | to | file handed over | what it is.
+
+## Run started 2026-12-08 16:13:53
+
+Project demo-real-shop. Ask: Weekend sales dropped in December. What is driving it, and what should I do about it? Models: planner claude, builder claude, verifier claude (see work/models.md).
+
+- 2026-12-08 16:13:53 | hub (Python, no model) to planner (claude) | work/vision.md, work/profile-shop-messy.json | The ask and the profiles of the data files (never the files themselves). The planner writes the plan and the step 1 prompt. (call: planner)
+- 2026-12-08 16:14:25 | planner (claude) to you | work/questions.md | Question 1 for you (round 1). The run is paused, WAITING FOR ANSWERS under ## Answers in ask.md. Nothing was built.
+
+## Run started 2026-12-08 16:14:43
+
+Project demo-real-shop. Ask: Weekend sales dropped in December. What is driving it, and what should I do about it? Models: planner claude, builder claude, verifier claude (see work/models.md).
+
+- 2026-12-08 16:14:43 | you to planner (claude) | ask.md, work/questions.md | Answers to question 1 in ask.md, under ## Answers. The planner continues from where it stopped and amends work/plan.md. (call: planner-answers-1)
+- 2026-12-08 16:15:50 | planner (claude) to hub (Python, no model) | work/plan.md | Step 1: 32 recipes to run. The hub ran 32 in plain Python; 5 things marked cannot compute.
+- 2026-12-08 16:15:50 | planner (claude) to builder (claude) | work/prompt-step-1.md, work/results/rev_by_month_weekend.json, work/results/rev_by_month_weekday.json, work/results/wknd_rev_nov.json, work/results/wknd_rev_dec.json, work/results/wknd_units_nov.json, work/results/wknd_units_dec.json, work/results/wkday_rev_nov.json, work/results/wkday_rev_dec.json, work/results/wknd_days_nov.json, work/results/wknd_days_dec.json, work/results/days_nov.json, work/results/days_dec.json, work/results/wknd_rev_by_product_nov.json, work/results/wknd_rev_by_product_dec.json, work/results/wknd_units_by_product_nov.json, work/results/wknd_units_by_product_dec.json, work/results/wknd_price_by_product_nov.json, work/results/wknd_price_by_product_dec.json, work/results/wknd_rev_by_channel_nov.json, work/results/wknd_rev_by_channel_dec.json, work/results/wknd_rev_by_weekday_nov.json, work/results/wknd_rev_by_weekday_dec.json, work/results/wknd_rev_change.json, work/results/wknd_units_change.json, work/results/wkday_rev_change.json, work/results/wknd_days_change.json, work/results/days_change.json, work/results/wknd_product_rev_change.json, work/results/wknd_product_units_change.json, work/results/wknd_product_price_change.json, work/results/wknd_channel_rev_change.json, work/results/wknd_weekday_rev_change.json, work/results/data_cleaning.json | Step 1 of 2: the step prompt and the results the hub computed for it. (call: builder-step-1)
+- 2026-12-08 16:23:16 | builder (claude) to verifier (claude) | work/builder-summary-step-1.md | Step 1: the builder's page, staged in output/.staging/step-1/run-1/, and its note on what it built. (call: verifier-step-1)
+- 2026-12-08 16:23:53 | verifier (claude) to planner (claude) | work/verification-step-1.md | Step 1: PASS. The hub promoted output/index.html. The planner writes the step 2 prompt. (call: planner-step-2)
+- 2026-12-08 16:25:06 | planner (claude) to hub (Python, no model) | work/plan-step-2.md | Step 2: 17 recipes to run. The hub ran 17 in plain Python.
+- 2026-12-08 16:25:06 | planner (claude) to builder (claude) | work/prompt-step-2.md, work/results/wknd_delivery_rev_by_product_nov.json, work/results/wknd_delivery_rev_by_product_dec.json, work/results/wknd_instore_rev_by_product_nov.json, work/results/wknd_instore_rev_by_product_dec.json, work/results/wknd_delivery_units_nov.json, work/results/wknd_delivery_units_dec.json, work/results/wkday_rev_by_channel_nov.json, work/results/wkday_rev_by_channel_dec.json, work/results/wknd_rev_by_channel_jan.json, work/results/wknd_rev_by_date_nov.json, work/results/wknd_rev_by_date_dec.json, work/results/last_date_dec.json, work/results/wknd_delivery_product_rev_change.json, work/results/wknd_instore_product_rev_change.json, work/results/wknd_delivery_units_change.json, work/results/wkday_channel_rev_change.json, work/results/wknd_channel_rev_jan_change.json | Step 2 of 2: the step prompt and the results the hub computed for it. (call: builder-step-2)
+- 2026-12-08 16:26:37 | builder (claude) to verifier (claude) | work/builder-summary-step-2.md | Step 2: the builder's page, staged in output/.staging/step-2/run-1/, and its note on what it built. (call: verifier-step-2)
+- 2026-12-08 16:27:27 | verifier (claude) to hub (Python, no model) | work/verification-step-2.md | Step 2: PASS. The hub promoted output/index.html, output/recommendation.md. That was the last step.
+- 2026-12-08 16:27:27 | hub (Python, no model) to you | work/summary.md, report.md | The run is over. report.md says in plain words what was asked, built and found; the summary has the detail.

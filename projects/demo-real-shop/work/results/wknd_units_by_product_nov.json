@@ -1,0 +1,43 @@
+{
+  "source": "input/shop-messy.xlsx#Sales",
+  "recipe": "filter(day_type, =, weekend) | filter(date, >=, 2026-11-01) | filter(date, <=, 2026-11-30) | group_by(product, sum, units)",
+  "rows_scanned": 1480,
+  "rows_matched": 145,
+  "groups_total": 7,
+  "result": {
+    "columns": [
+      "product",
+      "units"
+    ],
+    "rows": [
+      {
+        "product": "Blueberry Muffin",
+        "units": 131
+      },
+      {
+        "product": "Cappuccino",
+        "units": 207
+      },
+      {
+        "product": "Cold Brew",
+        "units": 171
+      },
+      {
+        "product": "Croissant",
+        "units": 168
+      },
+      {
+        "product": "Drip Coffee",
+        "units": 302
+      },
+      {
+        "product": "Hot Chocolate",
+        "units": 74
+      },
+      {
+        "product": "Latte",
+        "units": 374
+      }
+    ]
+  }
+}
