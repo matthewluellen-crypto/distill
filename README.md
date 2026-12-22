@@ -2,9 +2,9 @@
 
 Distill is a local tool for small business owners who are not technical. You describe what you want in plain words, drop in a spreadsheet, and AI models do the work in steps. A verifier checks each step and marks it PASS or FAIL where you can see it.
 
-It runs on your own Mac. There is no paywall and no API key. It uses the Claude subscription you already have, through the `claude` command line tool.
+The app and your files stay on your Mac, but the AI models do not run there. Distill sends Claude your question, a profile of your file (including up to 10 sample rows per sheet) and the computed results, through the `claude` command line tool. It uses the Claude subscription you already have, so there is no API key to set up.
 
-This is a working prototype built in iterations. It is not a finished product.
+This is a working prototype, not a finished product. This repo is the earlier, Claude-only version, published December 9, 2026. A newer version, where a second model checks the first, is shown on the [showcase page](https://matthewluellen-crypto.github.io/distill01/). Its code is not public yet.
 
 ![Distill start screen](docs/screenshots/distill-interface.png)
 
@@ -13,7 +13,7 @@ This is a working prototype built in iterations. It is not a finished product.
 The models talk to each other through Markdown files in a project folder, not through hidden API calls.
 
 1. **Planner** reads your request and a profile of your file, asks questions if something is unclear, and writes a step plan (`work/plan.md`).
-2. **Hub** (plain Python, no model) runs the number crunching. Models never see raw rows. They write "recipes" in a fixed vocabulary, and the hub runs them and saves the results to `work/results/`.
+2. **Hub** (plain Python, no model) runs the number crunching. Models see up to 10 sample rows per sheet, never the full file. They write "recipes" in a fixed vocabulary, and the hub runs them and saves the results to `work/results/`.
 3. **Builder** turns the results into a page (`output/index.html`). It may only copy numbers from the result files.
 4. **Verifier** checks the builder's page against the results and writes PASS or FAIL (`work/verification-step-*.md`). The hub only promotes a page to `output/` after a PASS.
 5. When the run ends, the hub writes `report.md` in plain language.
@@ -62,7 +62,7 @@ You can also skip the web page: make a folder in `projects/`, put a file in `pro
 
 ## Limits
 
-- Only Claude runs today. The model pickers show other choices, but they fall back to Claude with a note.
+- Only Claude runs in this version. The model pickers show other choices, but they fall back to Claude with a note. So the verifier is Claude checking Claude, not an independent check.
 - Reads CSV and Excel (`.xlsx`) files only.
 - The hub also checks that every number on a page traces to a result file (`number_trace.py`).
 - The verifier is a model too. A PASS means the page matched the result files, not that the advice is right.
