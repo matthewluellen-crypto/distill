@@ -69,5 +69,5 @@ You can also skip the web page: make a folder in `projects/`, put a file in `pro
 
 ## Links
 
-- Portfolio: https://muse.ai/s/project-portfolio-xiv6exkarx01xme/EA0d5ILRkgqSwvImb7W4L73T0nu7UHMrp9V2rmJ7bw0
+- Portfolio: https://github.com/matthewluellen-crypto/projects
 - There is no live demo. Distill runs locally.
