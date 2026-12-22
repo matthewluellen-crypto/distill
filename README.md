@@ -69,5 +69,5 @@ You can also skip the web page: make a folder in `projects/`, put a file in `pro
 
 ## Links
 
-- Portfolio: https://github.com/matthewluellen-crypto/projects
+- Portfolio: https://matthewluellen-crypto.github.io/projects/
 - There is no live demo. Distill runs locally.
